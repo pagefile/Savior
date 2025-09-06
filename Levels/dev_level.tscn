@@ -1,0 +1,244 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7m044vqx88yh"]
+
+[ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_nfei8"]
+[ext_resource type="Script" uid="uid://bfo7qyraw828v" path="res://Scripts/Gameplay/GameCamera.cs" id="1_v4iat"]
+
+[sub_resource type="Environment" id="Environment_v4iat"]
+background_mode = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_v4iat"]
+size = Vector3(5, 150, 5)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.6947, 0, -2.6637)
+environment = SubResource("Environment_v4iat")
+projection = 1
+size = 150.0
+script = ExtResource("1_v4iat")
+_followObject = NodePath("../Savior Fighter")
+_offset = 75.0
+_moveSpeed = 75.0
+_backstopOffset = 25.0
+
+[node name="Savior Fighter" parent="." instance=ExtResource("1_nfei8")]
+physics_interpolation_mode = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05574, -1.19209e-07, -1.80234)
+_maxSpeed = 250.0
+_acceleration = 75.0
+_dragFactor = 1.0
+_verticalSpeed = 50.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.6165, 0, 0)
+sky_mode = 1
+
+[node name="Structures" type="Node3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -27.2149, 0)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -49.024, -48.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -72.024, -99.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -80.0031)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -171.49)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -28.9611, -191.109)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -62.7619, -245.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Structures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -31.7619, -282.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="Structures2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 334.762)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -27.2149, 0)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -49.024, -48.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -72.024, -99.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -80.0031)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -171.49)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -28.9611, -191.109)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -62.7619, -245.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Structures2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -31.7619, -282.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="Structures3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -400.397)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -27.2149, 0)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -49.024, -48.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -72.024, -99.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -80.0031)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -171.49)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -28.9611, -191.109)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -62.7619, -245.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Structures3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -31.7619, -282.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="Structures4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 716.406)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -27.2149, 0)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -49.024, -48.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -72.024, -99.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -80.0031)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -171.49)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -28.9611, -191.109)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -62.7619, -245.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Structures4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -31.7619, -282.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="Structures5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -770.996)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -27.2149, 0)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -49.024, -48.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -72.024, -99.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -80.0031)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -171.49)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -28.9611, -191.109)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -62.7619, -245.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Structures5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -31.7619, -282.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="Structures6" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1049.32)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -27.2149, 0)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -49.024, -48.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -72.024, -99.2255)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -80.0031)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -6.9266, -171.49)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -28.9611, -191.109)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -62.7619, -245.036)
+mesh = SubResource("BoxMesh_v4iat")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Structures6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.2978, -31.7619, -282.036)
+mesh = SubResource("BoxMesh_v4iat")
