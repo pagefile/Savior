@@ -12,15 +12,14 @@ size = Vector3(5, 150, 5)
 [node name="Node3D" type="Node3D"]
 
 [node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.6947, 0, -2.6637)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.695, 0, 0)
 environment = SubResource("Environment_v4iat")
 projection = 1
 size = 150.0
 script = ExtResource("1_v4iat")
 _followObject = NodePath("../Savior Fighter")
-_offset = 75.0
-_moveSpeed = 75.0
-_backstopOffset = 25.0
+_targetOffset = 60.0
+_cameraStiffness = 4.0
 
 [node name="Savior Fighter" parent="." instance=ExtResource("1_nfei8")]
 physics_interpolation_mode = 1
