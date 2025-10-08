@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://dc83crk16a6la"]
+
+[ext_resource type="Script" uid="uid://b2c06s04jre5m" path="res://Scripts/Gameplay/Projectile.cs" id="1_x8yec"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4w0ng"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7r4ib"]
+
+[node name="Laser Projectile" type="Area3D" node_paths=PackedStringArray("_collisionShape")]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_x8yec")
+_speed = 200.0
+_gravityScale = 0.0
+_collisionShape = NodePath("CollisionShape3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_4w0ng")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_7r4ib")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+
+[connection signal="timeout" from="Timer" to="." method="queue_free"]

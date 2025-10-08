@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://c7m044vqx88yh"]
+[gd_scene load_steps=6 format=3 uid="uid://c7m044vqx88yh"]
 
 [ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_nfei8"]
 [ext_resource type="Script" uid="uid://bfo7qyraw828v" path="res://Scripts/Gameplay/GameCamera.cs" id="1_v4iat"]
+[ext_resource type="Script" uid="uid://cda2ka7loqdnk" path="res://Scripts/Gameplay/ClassicCamera.cs" id="2_ok3iv"]
 
 [sub_resource type="Environment" id="Environment_v4iat"]
 background_mode = 1
@@ -11,7 +12,8 @@ size = Vector3(5, 150, 5)
 
 [node name="Node3D" type="Node3D"]
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
+[node name="SpringCamera" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
+physics_interpolation_mode = 1
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 11.695, 0, 0)
 environment = SubResource("Environment_v4iat")
 projection = 1
@@ -21,11 +23,22 @@ _followObject = NodePath("../Savior Fighter")
 _targetOffset = 60.0
 _cameraStiffness = 4.0
 
+[node name="ClassicCamera" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
+physics_interpolation_mode = 1
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 195.797, 0, 0)
+environment = SubResource("Environment_v4iat")
+projection = 1
+size = 150.0
+script = ExtResource("2_ok3iv")
+_followObject = NodePath("../Savior Fighter")
+_minOffset = 20.0
+_moveSpeed = 105.0
+
 [node name="Savior Fighter" parent="." instance=ExtResource("1_nfei8")]
 physics_interpolation_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05574, -1.19209e-07, -1.80234)
-_maxSpeed = 250.0
-_acceleration = 75.0
+_maxSpeed = 90.0
+_acceleration = 50.0
 _dragFactor = 1.0
 _verticalSpeed = 50.0
 

@@ -11,12 +11,24 @@ public partial class SaviorFighter : CharacterBody3D
     private float _dragFactor;  // Applies drag when there's no thrust as a loss of a percentage of speed
     [Export]
     private float _verticalSpeed;
+    [Export]
+    private Marker3D _laserPoint;
+    [Export]
+    private PackedScene _laserProjectile;
+
+    [Signal]
+    public delegate void DirectionChangedEventHandler(float direction);
 
     bool _shoot;
     bool _bomb;
     bool _warp;
     bool _reverse;
     float _upDown;
+
+    public float SpeedRatio
+    {
+        get { return Math.Abs(Velocity.Z) / _maxSpeed; }
+    }
 
     public override void _Process(double delta)
     {
@@ -49,7 +61,8 @@ public partial class SaviorFighter : CharacterBody3D
             velocity += -Basis.Z * (_acceleration * (float)delta);
             if(speed > _maxSpeed)
             {
-                velocity = velocity.LimitLength(_maxSpeed);
+                speed = _maxSpeed;
+                velocity = velocity.LimitLength(speed);
             }
             if(velocity.Dot(-Basis.Z) < 0f)
             {
@@ -68,9 +81,26 @@ public partial class SaviorFighter : CharacterBody3D
         {
             _reverse = false;
             Rotate(Vector3.Up, Mathf.Pi);
+            EmitSignal(SignalName.DirectionChanged, Mathf.Sign(-Transform.Basis.Z.Z));
+        }
+
+        if(_shoot)
+        {
+            _shoot = false;
+            ShootLaser();
         }
 
 		Velocity = velocity;
 		MoveAndSlide();
 	}
+
+    // Shooty tooty
+    public void ShootLaser()
+    {
+        Projectile projectile = _laserProjectile.Instantiate<Projectile>();
+        projectile.Position = _laserPoint.GlobalPosition;
+        projectile.Rotation = _laserPoint.GlobalRotation;
+        projectile.AddVelocity(Velocity);       // This keeps the ship from "catching up" to the lasers
+        GetTree().Root.AddChild(projectile);
+    }
 }

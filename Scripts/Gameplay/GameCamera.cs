@@ -1,10 +1,12 @@
 using Godot;
 using System;
 
+// Follow camera that uses force from Hook's law as velocity for the camera
+// F = -kx
 public partial class GameCamera : Camera3D
 {
     [Export]
-    private CharacterBody3D _followObject;
+    private SaviorFighter _followObject;
     [Export]
     private float _targetOffset;
     [Export]
@@ -16,7 +18,7 @@ public partial class GameCamera : Camera3D
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
+	public override void _PhysicsProcess(double delta)
 	{
         // Formula for Hook's law for a spring, with force being used as velocity of the camera
         Vector3 targetPosition = GetTargetPosition();
