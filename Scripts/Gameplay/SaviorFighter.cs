@@ -8,6 +8,8 @@ public partial class SaviorFighter : CharacterBody3D
     [Export]
     private float _acceleration;
     [Export]
+    private float _reverseAccelScale;   // Scales acceleration while moving backwards
+    [Export]
     private float _dragFactor;  // Applies drag when there's no thrust as a loss of a percentage of speed
     [Export]
     private float _verticalSpeed;
@@ -55,14 +57,19 @@ public partial class SaviorFighter : CharacterBody3D
 	{
 		Vector3 velocity = Velocity;
         float speed = velocity.Length();
+        float scale = 1f;
 
         if(Input.IsActionPressed("Thrust"))
         {
-            velocity += -Basis.Z * (_acceleration * (float)delta);
-            if(speed > _maxSpeed)
+            if(-GlobalBasis.Z.Dot(velocity) < 0f)
+            {
+                scale = _reverseAccelScale;
+            }
+            velocity += -GlobalBasis.Z * (_acceleration * scale * (float)delta);
+            if(Mathf.Abs(velocity.Z) > _maxSpeed)
             {
                 speed = _maxSpeed;
-                velocity = velocity.LimitLength(speed);
+                velocity.Z = _maxSpeed * Mathf.Sign(velocity.Z);
             }
             if(velocity.Dot(-Basis.Z) < 0f)
             {

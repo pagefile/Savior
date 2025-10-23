@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://cmm374s7qkyyp"]
+
+[ext_resource type="PackedScene" uid="uid://ci4gxwdpq4hui" path="res://Meshes/human.fbx" id="1_gb112"]
+[ext_resource type="Material" uid="uid://cmtkjffx7nruo" path="res://Materials/humanBlip_mat.tres" id="2_etdns"]
+[ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="3_v6qnf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6qnf"]
+size = Vector3(2.57471, 3.98218, 1.22211)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gb112"]
+radius = 3.0
+height = 6.0
+
+[node name="Human" type="CharacterBody3D"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="human" parent="." instance=ExtResource("1_gb112")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0476074, -0.00231934, -0.0027771)
+shape = SubResource("BoxShape3D_v6qnf")
+
+[node name="Radar Blip" type="MeshInstance3D" parent="."]
+layers = 8
+material_override = ExtResource("2_etdns")
+mesh = SubResource("SphereMesh_gb112")
+
+[node name="HealthBar" type="Node" parent="."]
+script = ExtResource("3_v6qnf")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
+[connection signal="HealthDepleted" from="HealthBar" to="." method="queue_free"]

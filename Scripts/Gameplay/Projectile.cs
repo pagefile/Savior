@@ -53,12 +53,11 @@ public partial class Projectile : Area3D
 
         // Check for collision
         float[] results = _directSpaceState.CastMotion(_shapeCastQuery);
-        Position += motion * results[0];
 
         // Check to see if there was a collision and what it collided with
         if(results[0] != 1f && results[1] != 1f)
         {
-            _shapeCastQuery.Transform = Transform.Translated(motion);
+            _shapeCastQuery.Transform = _collisionShape.GlobalTransform.Translated(motion * results[1]);
             Array<Dictionary> collisionResults = _directSpaceState.IntersectShape(_shapeCastQuery, 1);
             // Do things to the other collider
             if(collisionResults.Count > 0)
@@ -71,8 +70,14 @@ public partial class Projectile : Area3D
                 {
                     hbar.TakeDamage(_damage);
                 }
+                Position = motion * results[1];
+                // TODO: Add explody bits to the projectile
+                QueueFree();
             }
-            QueueFree();
+        }
+        else
+        {
+            Position += motion * results[0];
         }
 	}
 

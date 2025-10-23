@@ -8,9 +8,10 @@
 
 [node name="Laser Projectile" type="Area3D" node_paths=PackedStringArray("_collisionShape")]
 collision_layer = 4
-collision_mask = 3
+collision_mask = 25
 script = ExtResource("1_x8yec")
-_speed = 200.0
+_speed = 400.0
+_collideWithAreas = true
 _gravityScale = 0.0
 _collisionShape = NodePath("CollisionShape3D")
 
@@ -18,6 +19,7 @@ _collisionShape = NodePath("CollisionShape3D")
 shape = SubResource("SphereShape3D_4w0ng")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+layers = 4
 mesh = SubResource("SphereMesh_7r4ib")
 
 [node name="Timer" type="Timer" parent="."]

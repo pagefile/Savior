@@ -16,7 +16,13 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-DebugHud="*res://HUD/Debug/DebugHUD.tscn"
+DebugHud="*res://GUI/Debug/DebugHUD.tscn"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/mode=3
 
 [dotnet]
 
@@ -67,9 +73,15 @@ Warp={
 
 [layer_names]
 
+3d_render/layer_1="World"
+3d_render/layer_2="Ships"
+3d_render/layer_3="Projectile"
+3d_render/layer_4="MiniMap"
 3d_physics/layer_1="World"
 3d_physics/layer_2="Ship"
 3d_physics/layer_3="Projectile"
+3d_physics/layer_4="Human"
+3d_physics/layer_5="Enemy"
 
 [physics]
 
