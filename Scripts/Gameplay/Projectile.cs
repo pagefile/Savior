@@ -29,6 +29,7 @@ public partial class Projectile : Area3D
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+
         _directSpaceState = GetWorld3D().DirectSpaceState;
         _shapeCastQuery = new PhysicsShapeQueryParameters3D();
         _shapeCastQuery.ShapeRid = _collisionShape.Shape.GetRid();
