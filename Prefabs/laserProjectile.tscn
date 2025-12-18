@@ -8,7 +8,7 @@
 
 [node name="Laser Projectile" type="Area3D" node_paths=PackedStringArray("_collisionShape")]
 collision_layer = 4
-collision_mask = 25
+collision_mask = 24
 script = ExtResource("1_x8yec")
 _speed = 400.0
 _collideWithAreas = true

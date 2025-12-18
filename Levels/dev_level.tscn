@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://c7m044vqx88yh"]
+[gd_scene load_steps=10 format=3 uid="uid://c7m044vqx88yh"]
 
 [ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_nfei8"]
 [ext_resource type="Script" uid="uid://bfo7qyraw828v" path="res://Scripts/Gameplay/GameCamera.cs" id="1_v4iat"]
@@ -9,9 +9,8 @@
 
 [sub_resource type="Environment" id="Environment_t28n7"]
 background_mode = 1
-
-[sub_resource type="Environment" id="Environment_v4iat"]
-background_mode = 1
+tonemap_mode = 4
+glow_enabled = true
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_t28n7"]
 viewport_path = NodePath("Minimap Viewport")
@@ -28,7 +27,6 @@ environment = SubResource("Environment_t28n7")
 physics_interpolation_mode = 1
 transform = Transform3D(-4.41977e-08, 0, 1.01112, 0, 1.01112, 0, -1.01112, 0, -4.41977e-08, 215.746, 23.3657, -8.91935e-06)
 cull_mask = 1048567
-environment = SubResource("Environment_v4iat")
 projection = 1
 size = 150.0
 script = ExtResource("1_v4iat")
@@ -40,7 +38,6 @@ _cameraStiffness = 4.0
 physics_interpolation_mode = 1
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 214.345, 23.5045, -8.10759e-07)
 cull_mask = 1048567
-environment = SubResource("Environment_v4iat")
 projection = 1
 current = true
 size = 150.0
@@ -67,14 +64,13 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.7
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, -2000)
 
 [node name="Minimap Viewport" type="SubViewport" parent="."]
-size = Vector2i(2048, 305)
+size = Vector2i(2048, 512)
 
 [node name="MiniMapCamera" type="Camera3D" parent="Minimap Viewport" node_paths=PackedStringArray("_followObject")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 120.496, 13.3447, 0)
-keep_aspect = 0
 cull_mask = 1047561
 projection = 1
-size = 1000.0
+size = 150.0
 script = ExtResource("2_ok3iv")
 _followObject = NodePath("../../Savior Fighter")
 _maxOffset = 45.0
@@ -87,17 +83,16 @@ _moveSpeed = 120.0
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 434.0
+offset_left = 770.0
 offset_top = 3.0
-offset_right = -319.0
-offset_bottom = -902.0
+offset_right = -603.0
+offset_bottom = -877.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 texture = SubResource("ViewportTexture_t28n7")
 expand_mode = 1
-stretch_mode = 4
 
 [node name="GroundCollision" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.2699, 0)

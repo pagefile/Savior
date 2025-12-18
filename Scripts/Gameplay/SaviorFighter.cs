@@ -20,6 +20,8 @@ public partial class SaviorFighter : CharacterBody3D
 
     [Signal]
     public delegate void DirectionChangedEventHandler(float direction);
+    [Signal]
+    public delegate void ShipDestroyedEventHandler();
 
     bool _shoot;
     bool _bomb;
@@ -109,5 +111,11 @@ public partial class SaviorFighter : CharacterBody3D
         projectile.Rotation = _laserPoint.GlobalRotation;
         projectile.AddVelocity(Velocity);       // This keeps the ship from "catching up" to the lasers
         GetTree().Root.AddChild(projectile);
+    }
+
+    private void OnShipDestroyed()
+    {
+        // TODO: Play spiffy explosion effects
+        EmitSignal(SignalName.ShipDestroyed);
     }
 }
