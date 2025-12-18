@@ -79,18 +79,29 @@ _moveSpeed = 120.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 770.0
-offset_top = 3.0
-offset_right = -603.0
-offset_bottom = -877.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.345
+anchor_right = 0.631
+anchor_bottom = 0.167
+offset_left = -0.400024
+offset_right = 0.47998
+offset_bottom = -0.360016
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(265, 90)
+size_flags_vertical = 3
 texture = SubResource("ViewportTexture_t28n7")
 expand_mode = 1
 
@@ -102,7 +113,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52.8268, 0)
 shape = SubResource("BoxShape3D_t28n7")
 
 [node name="SkyCollision" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 128.965, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 124.696, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SkyCollision"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52.8268, 0)
