@@ -1,10 +1,14 @@
 using Godot;
 using System;
 
-public partial class MainMenu : Node
+public partial class MainMenu : MenuScreen
 {
     [Export]
     private PackedScene _startingLevel;
+    [Export]
+    private PackedScene _optionsScreen;
+    [Export]
+    private PackedScene _extraScreen;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -22,6 +26,16 @@ public partial class MainMenu : Node
         GetTree().ChangeSceneToPacked(_startingLevel);
     }
 
+    public void OnOptions()
+    {
+
+    }
+
+    public void OnExtraMenu()
+    {
+        ChangeToMenuScreen(_extraScreen);
+    }
+
     public void OnExitGame()
     {
         GetTree().Quit();
@@ -29,6 +43,6 @@ public partial class MainMenu : Node
 
     public void OnMenuShipDestroyed()
     {
-
+        // TODO: Spawn an enemy at osme point to destroy the ship and start attract mode
     }
 }

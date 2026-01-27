@@ -1,11 +1,10 @@
-[gd_scene load_steps=16 format=4 uid="uid://c8spfefe46y5m"]
+[gd_scene load_steps=14 format=4 uid="uid://c8spfefe46y5m"]
 
 [ext_resource type="Material" uid="uid://6v60jf5ragwa" path="res://Materials/gradientPalette_mat.tres" id="1_38be4"]
 [ext_resource type="Script" uid="uid://cxl3vsblokso" path="res://Scripts/GUI/MainMenu.cs" id="1_w0c01"]
 [ext_resource type="PackedScene" uid="uid://c7m044vqx88yh" path="res://Levels/dev_level.tscn" id="2_5hhdc"]
 [ext_resource type="Material" uid="uid://qp6ekgvn36f8" path="res://Imphenzia/PixPal/Materials/ImphenziaPixPal_Mat.tres" id="2_38be4"]
-[ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="3_rhcmj"]
-[ext_resource type="AudioStream" uid="uid://cb65kn7baic3i" path="res://Audio/Music/main.wav" id="4_exjve"]
+[ext_resource type="PackedScene" uid="uid://t0kedufo0d3h" path="res://GUI/extra_menu.tscn" id="3_w0c01"]
 [ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="4_s7n8e"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_lqghq"]
@@ -42,45 +41,28 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_lqghq")
 
-[sub_resource type="Environment" id="Environment_kf0uv"]
-background_mode = 1
-tonemap_mode = 4
-glow_enabled = true
-glow_levels/1 = 16.0
-glow_levels/2 = 7.37
-glow_levels/3 = 0.0
-glow_levels/5 = 0.0
-glow_normalized = true
-glow_blend_mode = 4
-glow_hdr_threshold = 0.0
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rhcmj"]
-size = Vector3(5.37459, 120.769, 20.7921)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_exjve"]
-size = Vector3(208.165, 2.71069, 24.6671)
-
 [sub_resource type="SystemFont" id="SystemFont_rhcmj"]
 font_names = PackedStringArray("Consolas")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s7n8e"]
 size = Vector3(35.3652, 7.73415, 17.4001)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_w0c01"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hhdc"]
+size = Vector3(19.5245, 7.73415, 17.4001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfvk1"]
+size = Vector3(25.5012, 7.73415, 17.4001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibxkv"]
 size = Vector3(31.1116, 7.56023, 20.6213)
 
 [node name="MainMenu" type="Node3D"]
 script = ExtResource("1_w0c01")
 _startingLevel = ExtResource("2_5hhdc")
-
-[node name="MainCamera" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.0511, -23.1508, 42.9411)
-cull_mask = 1047559
-projection = 1
-size = 120.0
+_extraScreen = ExtResource("3_w0c01")
 
 [node name="title" type="Node3D" parent="."]
-transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -5.45669, 0.182004, 0)
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -44.5886, 26.7716, 0)
 
 [node name="Savior" type="MeshInstance3D" parent="title"]
 transform = Transform3D(100, 0, 0, 0, 100, 1.19249e-06, 0, -1.19249e-06, 100, 0, 0, 0)
@@ -88,35 +70,8 @@ mesh = SubResource("ArrayMesh_4wiri")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("2_38be4")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_kf0uv")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76261, 2.5514)
-
-[node name="Savior Fighter" parent="." instance=ExtResource("3_rhcmj")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -20.0555, -48.0235, -5.56939)
-
-[node name="Ship Bounds" type="StaticBody3D" parent="."]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ship Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.457, -22.7975, -4.59282)
-shape = SubResource("BoxShape3D_rhcmj")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ship Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.2019, -22.7975, -4.59282)
-shape = SubResource("BoxShape3D_rhcmj")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="Ship Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.9323, 36.4338, 0.109375)
-shape = SubResource("BoxShape3D_exjve")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="Ship Bounds"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.9323, -82.6751, -7.25394)
-shape = SubResource("BoxShape3D_exjve")
-
 [node name="StartGame_Label" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.374, -48.084, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -10.6309, 0)
 pixel_size = 0.2
 text = "Start Game"
 font = SubResource("SystemFont_rhcmj")
@@ -135,8 +90,48 @@ script = ExtResource("4_s7n8e")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
+[node name="Extra_Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -22.9831, 0)
+pixel_size = 0.2
+text = "Extra"
+font = SubResource("SystemFont_rhcmj")
+outline_size = 0
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Extra_Label"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Extra_Label/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.211857, 0.302223, -3.276)
+shape = SubResource("BoxShape3D_5hhdc")
+
+[node name="HealthBar" type="Node" parent="Extra_Label/StaticBody3D2"]
+script = ExtResource("4_s7n8e")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
+[node name="Options_Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -34.5383, 0)
+pixel_size = 0.2
+text = "Options"
+font = SubResource("SystemFont_rhcmj")
+outline_size = 0
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Options_Label"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Options_Label/StaticBody3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.211639, 0.302223, -3.276)
+shape = SubResource("BoxShape3D_bfvk1")
+
+[node name="HealthBar" type="Node" parent="Options_Label/StaticBody3D2"]
+script = ExtResource("4_s7n8e")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
 [node name="ExitGame_Label" type="Label3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.374, -57.634, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -44.0883, 0)
 pixel_size = 0.2
 text = "Exit Game"
 font = SubResource("SystemFont_rhcmj")
@@ -148,17 +143,13 @@ collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExitGame_Label/StaticBody3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.174927, 0.286022, -3.69104)
-shape = SubResource("BoxShape3D_w0c01")
+shape = SubResource("BoxShape3D_ibxkv")
 
 [node name="HealthBar" type="Node" parent="ExitGame_Label/StaticBody3D"]
 script = ExtResource("4_s7n8e")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("4_exjve")
-autoplay = true
-
-[connection signal="ShipDestroyed" from="Savior Fighter" to="." method="OnMenuShipDestroyed"]
 [connection signal="HealthDepleted" from="StartGame_Label/StaticBody3D2/HealthBar" to="." method="OnStartGame"]
+[connection signal="HealthDepleted" from="Extra_Label/StaticBody3D2/HealthBar" to="." method="OnExtraMenu"]
 [connection signal="HealthDepleted" from="ExitGame_Label/StaticBody3D/HealthBar" to="." method="OnExitGame"]
