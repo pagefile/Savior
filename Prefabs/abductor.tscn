@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dr2sousat7n5c"]
+[gd_scene format=3 uid="uid://dr2sousat7n5c"]
 
 [ext_resource type="PackedScene" uid="uid://b1vhdy7kcp6vo" path="res://Meshes/Abductor.fbx" id="1_56cvu"]
 [ext_resource type="Material" uid="uid://yfxpaov422cr" path="res://Materials/RadarBlips/AbductorBlip_mat.tres" id="1_gvjd2"]
@@ -17,41 +17,42 @@ size = Vector3(6.01147, 6.62277, 5.95703)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gvjd2"]
 size = Vector3(5.98127, 4.89817, 5.95703)
 
-[node name="Abductor" type="CharacterBody3D"]
-collision_layer = 16
+[node name="Abductor" type="CharacterBody3D" unique_id=1583973680]
+collision_layer = 2
 
-[node name="MiniMapBlip" type="MeshInstance3D" parent="."]
+[node name="MiniMapBlip" type="MeshInstance3D" parent="." unique_id=585893826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
+visible = false
 layers = 8
 material_override = ExtResource("1_gvjd2")
 mesh = SubResource("SphereMesh_mvni4")
 skeleton = NodePath("../HurtBox/CollisionShape3D")
 
-[node name="Collider" type="CollisionShape3D" parent="."]
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=777268685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0091359, -0.600792, 0)
 shape = SubResource("BoxShape3D_56cvu")
 
-[node name="HurtBox" type="Area3D" parent="."]
+[node name="HurtBox" type="Area3D" parent="." unique_id=1349516024]
 collision_layer = 16
 collision_mask = 0
 
-[node name="HealthBar" type="Node" parent="HurtBox"]
+[node name="HealthBar" type="Node" parent="HurtBox" unique_id=1631024846]
 script = ExtResource("2_u3iuq")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=1297431471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
 shape = SubResource("BoxShape3D_u3iuq")
 
-[node name="HitBox" type="Area3D" parent="."]
+[node name="HitBox" type="Area3D" parent="." unique_id=495840377]
 collision_layer = 16
 collision_mask = 2
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1284459191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0211682, -0.605776, 0.000976563)
 shape = SubResource("BoxShape3D_gvjd2")
 
-[node name="Abductor2" parent="." instance=ExtResource("1_56cvu")]
+[node name="Abductor2" parent="." unique_id=1829122280 instance=ExtResource("1_56cvu")]
 
 [connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
