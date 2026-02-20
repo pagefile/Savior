@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://c7m044vqx88yh"]
+[gd_scene format=3 uid="uid://c7m044vqx88yh"]
 
 [ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_nfei8"]
 [ext_resource type="Script" uid="uid://bfo7qyraw828v" path="res://Scripts/Gameplay/GameCamera.cs" id="1_v4iat"]
@@ -18,12 +18,12 @@ viewport_path = NodePath("Minimap Viewport")
 [sub_resource type="BoxShape3D" id="BoxShape3D_t28n7"]
 size = Vector3(100, 1, 1100)
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=847513650]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=846967660]
 environment = SubResource("Environment_t28n7")
 
-[node name="SpringCamera" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
+[node name="SpringCamera" type="Camera3D" parent="." unique_id=1677432959 node_paths=PackedStringArray("_followObject")]
 physics_interpolation_mode = 1
 transform = Transform3D(-4.41977e-08, 0, 1.01112, 0, 1.01112, 0, -1.01112, 0, -4.41977e-08, 215.746, 23.3657, -8.91935e-06)
 cull_mask = 1048567
@@ -34,7 +34,7 @@ _followObject = NodePath("../Savior Fighter")
 _targetOffset = 60.0
 _cameraStiffness = 4.0
 
-[node name="ClassicCamera" type="Camera3D" parent="." node_paths=PackedStringArray("_followObject")]
+[node name="ClassicCamera" type="Camera3D" parent="." unique_id=908033795 node_paths=PackedStringArray("_followObject")]
 physics_interpolation_mode = 1
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 214.345, 23.5045, -8.10759e-07)
 cull_mask = 1048567
@@ -47,26 +47,26 @@ _maxOffset = 45.0
 _minOffset = 0.0
 _moveSpeed = 120.0
 
-[node name="Savior Fighter" parent="." instance=ExtResource("1_nfei8")]
+[node name="Savior Fighter" parent="." unique_id=680925551 instance=ExtResource("1_nfei8")]
 physics_interpolation_mode = 1
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1990494507]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.6165, 0, 0)
 sky_mode = 1
 
-[node name="terrain" parent="." instance=ExtResource("4_t28n7")]
+[node name="terrain" parent="." unique_id=441614064 instance=ExtResource("4_t28n7")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, 0)
 
-[node name="terrain3" parent="." instance=ExtResource("4_t28n7")]
+[node name="terrain3" parent="." unique_id=670637789 instance=ExtResource("4_t28n7")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, 2000)
 
-[node name="terrain2" parent="." instance=ExtResource("4_t28n7")]
+[node name="terrain2" parent="." unique_id=1582317723 instance=ExtResource("4_t28n7")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, -2000)
 
-[node name="Minimap Viewport" type="SubViewport" parent="."]
+[node name="Minimap Viewport" type="SubViewport" parent="." unique_id=1277277608]
 size = Vector2i(2048, 512)
 
-[node name="MiniMapCamera" type="Camera3D" parent="Minimap Viewport" node_paths=PackedStringArray("_followObject")]
+[node name="MiniMapCamera" type="Camera3D" parent="Minimap Viewport" unique_id=1645063510 node_paths=PackedStringArray("_followObject")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 120.496, 13.3447, 0)
 cull_mask = 1047561
 projection = 1
@@ -77,9 +77,9 @@ _maxOffset = 45.0
 _minOffset = 0.0
 _moveSpeed = 120.0
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1205498208]
 
-[node name="Control" type="Control" parent="CanvasLayer"]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1296884184]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -89,7 +89,7 @@ grow_vertical = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control"]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1964662952]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.345
@@ -105,22 +105,22 @@ size_flags_vertical = 3
 texture = SubResource("ViewportTexture_t28n7")
 expand_mode = 1
 
-[node name="GroundCollision" type="StaticBody3D" parent="."]
+[node name="GroundCollision" type="StaticBody3D" parent="." unique_id=1727737379]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.2699, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision" unique_id=927255173]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52.8268, 0)
 shape = SubResource("BoxShape3D_t28n7")
 
-[node name="SkyCollision" type="StaticBody3D" parent="."]
+[node name="SkyCollision" type="StaticBody3D" parent="." unique_id=1950046225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 124.696, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SkyCollision"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SkyCollision" unique_id=1560592277]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52.8268, 0)
 shape = SubResource("BoxShape3D_t28n7")
 
-[node name="Human" parent="." instance=ExtResource("5_iv34s")]
+[node name="Human" parent="." unique_id=63084338 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057, -15.557)
 
-[node name="Abductor" parent="." instance=ExtResource("6_wqgw0")]
+[node name="Abductor" parent="." unique_id=604798297 instance=ExtResource("6_wqgw0")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 1.79031, -42.2208)

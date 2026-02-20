@@ -6,6 +6,8 @@ using System;
 // back to them. Not difficult but tedious and stupid
 public partial class MenuScreen : Node3D
 {
+    [Export]
+    public bool ShipEnabled = true;
     [Signal]
     public delegate void ChangeMenuScreenEventHandler(PackedScene screen);
     [Signal]

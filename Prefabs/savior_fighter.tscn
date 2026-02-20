@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bqm0n34vtujbj"]
+[gd_scene format=3 uid="uid://bqm0n34vtujbj"]
 
 [ext_resource type="Script" uid="uid://4vjxh5gdfolf" path="res://Scripts/Gameplay/SaviorFighter.cs" id="1_r4cj2"]
 [ext_resource type="PackedScene" uid="uid://5yx1r3m26ym" path="res://Meshes/Savior Fighter.fbx" id="1_u573v"]
@@ -14,7 +14,7 @@ size = Vector3(9.79519, 2.65179, 11.5925)
 radius = 5.0
 height = 10.0
 
-[node name="Savior Fighter" type="CharacterBody3D" node_paths=PackedStringArray("_laserPoint")]
+[node name="Savior Fighter" type="CharacterBody3D" unique_id=189185683 node_paths=PackedStringArray("_laserPoint")]
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
@@ -27,25 +27,25 @@ _verticalSpeed = 50.0
 _laserPoint = NodePath("LaserPoint")
 _laserProjectile = ExtResource("4_8atf5")
 
-[node name="Mesh" parent="." instance=ExtResource("1_u573v")]
+[node name="Mesh" parent="." unique_id=626413580 instance=ExtResource("1_u573v")]
 
 [node name="Fighter" parent="Mesh" index="0"]
 layers = 2
 material_override = ExtResource("3_wgvhs")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=303327272]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0516532, 0.361481, -0.460083)
 shape = SubResource("BoxShape3D_r4cj2")
 
-[node name="LaserPoint" type="Marker3D" parent="."]
+[node name="LaserPoint" type="Marker3D" parent="." unique_id=376896350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.3548)
 
-[node name="HealthBar" type="Node" parent="."]
+[node name="HealthBar" type="Node" parent="." unique_id=2028766265]
 script = ExtResource("5_bm230")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
-[node name="MiniMapBlip" type="MeshInstance3D" parent="."]
+[node name="MiniMapBlip" type="MeshInstance3D" parent="." unique_id=221027928]
 layers = 8
 material_override = ExtResource("6_1cijj")
 mesh = SubResource("SphereMesh_bm230")

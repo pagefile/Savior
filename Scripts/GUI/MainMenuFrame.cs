@@ -6,6 +6,8 @@ public partial class MainMenuFrame : Node3D
 {
     [Export]
     private PackedScene _defaultMenu;
+    [Export]
+    private SaviorFighter _menuShip;
 
     private MenuScreen _currentScreen;
     private Stack<MenuScreen> _screens;
@@ -29,13 +31,20 @@ public partial class MainMenuFrame : Node3D
         {
             _currentScreen.Disconnect(MenuScreen.SignalName.ChangeMenuScreen, new Callable(this, MethodName.changeMenuScreens));
             _currentScreen.Disconnect(MenuScreen.SignalName.PreviousMenuScreen, new Callable(this, MethodName.OnPreviousMenuScreen));
-            //_currentScreen.QueueFree();
             RemoveChild(_currentScreen);
             _screens.Push(_currentScreen);
         }
         _currentScreen = nextMenuScreen.Instantiate<MenuScreen>();
         _currentScreen.Connect(MenuScreen.SignalName.ChangeMenuScreen, new Callable(this, MethodName.changeMenuScreens));
         _currentScreen.Connect(MenuScreen.SignalName.PreviousMenuScreen, new Callable(this, MethodName.OnPreviousMenuScreen));
+        if(!_currentScreen.ShipEnabled)
+        {
+            RemoveChild(_menuShip);
+        }
+        else if(_menuShip.GetParent() != this)
+        {
+            AddChild(_menuShip);
+        }
         AddChild(_currentScreen);
     }
 
@@ -54,6 +63,14 @@ public partial class MainMenuFrame : Node3D
             _currentScreen.Connect(MenuScreen.SignalName.ChangeMenuScreen, new Callable(this, MethodName.changeMenuScreens));
             _currentScreen.Connect(MenuScreen.SignalName.PreviousMenuScreen, new Callable(this, MethodName.OnPreviousMenuScreen));
             AddChild(_currentScreen);
+        }
+        if(!_currentScreen.ShipEnabled)
+        {
+            RemoveChild(_menuShip);
+        }
+        else if(_menuShip.GetParent() != this)
+        {
+            AddChild(_menuShip);
         }
     }
 }

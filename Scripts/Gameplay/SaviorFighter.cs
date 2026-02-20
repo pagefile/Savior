@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+// TODO: Break out the input into a controller class to add functionality for
+// the menu ship and for attract mode
 public partial class SaviorFighter : CharacterBody3D
 {
     [Export]

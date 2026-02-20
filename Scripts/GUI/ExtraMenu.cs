@@ -3,6 +3,8 @@ using System;
 
 public partial class ExtraMenu : MenuScreen
 {
+    [Export]
+    private PackedScene _cosmicCodexScreen;
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -15,7 +17,7 @@ public partial class ExtraMenu : MenuScreen
 
     public void on_codex_selected()
     {
-
+        ChangeToMenuScreen(_cosmicCodexScreen);
     }
     public void on_cheats_selected()
     {

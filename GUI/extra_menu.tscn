@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://t0kedufo0d3h"]
 
 [ext_resource type="Script" uid="uid://bnuiot4bcxm28" path="res://Scripts/GUI/ExtraMenu.cs" id="1_m7k2p"]
+[ext_resource type="PackedScene" uid="uid://deweityhvf6ek" path="res://GUI/cosmic_codex_menu.tscn" id="2_cecao"]
 [ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="6_ijjsn"]
 [ext_resource type="PackedScene" uid="uid://cbwx6gjtp44bx" path="res://Meshes/Menus/extra_title.fbx" id="8_s1h34"]
 
@@ -19,6 +20,7 @@ size = Vector3(16.0064, 7.73415, 17.4001)
 
 [node name="ExtraMenu" type="Node3D" unique_id=129541044]
 script = ExtResource("1_m7k2p")
+_cosmicCodexScreen = ExtResource("2_cecao")
 
 [node name="TitleExtra" parent="." unique_id=1098073515 instance=ExtResource("8_s1h34")]
 transform = Transform3D(11.5, 0, 0, 0, 11.5, 0, 0, 0, 11.5, 0, 26.772, 0)
@@ -83,4 +85,5 @@ script = ExtResource("6_ijjsn")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
+[connection signal="HealthDepleted" from="Codex_Label/StaticBody3D2/HealthBar" to="." method="on_codex_selected"]
 [connection signal="HealthDepleted" from="Back_Label/StaticBody3D2/HealthBar" to="." method="on_back_selected"]

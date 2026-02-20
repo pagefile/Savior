@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://c8spfefe46y5m"]
+[gd_scene format=4 uid="uid://c8spfefe46y5m"]
 
 [ext_resource type="Material" uid="uid://6v60jf5ragwa" path="res://Materials/gradientPalette_mat.tres" id="1_38be4"]
 [ext_resource type="Script" uid="uid://cxl3vsblokso" path="res://Scripts/GUI/MainMenu.cs" id="1_w0c01"]
@@ -43,6 +43,7 @@ shadow_mesh = SubResource("ArrayMesh_lqghq")
 
 [sub_resource type="SystemFont" id="SystemFont_rhcmj"]
 font_names = PackedStringArray("Consolas")
+subpixel_positioning = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s7n8e"]
 size = Vector3(35.3652, 7.73415, 17.4001)
@@ -56,96 +57,96 @@ size = Vector3(25.5012, 7.73415, 17.4001)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ibxkv"]
 size = Vector3(31.1116, 7.56023, 20.6213)
 
-[node name="MainMenu" type="Node3D"]
+[node name="MainMenu" type="Node3D" unique_id=903431063]
 script = ExtResource("1_w0c01")
 _startingLevel = ExtResource("2_5hhdc")
 _extraScreen = ExtResource("3_w0c01")
 
-[node name="title" type="Node3D" parent="."]
+[node name="title" type="Node3D" parent="." unique_id=1497476338]
 transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, -44.5886, 26.7716, 0)
 
-[node name="Savior" type="MeshInstance3D" parent="title"]
+[node name="Savior" type="MeshInstance3D" parent="title" unique_id=526283679]
 transform = Transform3D(100, 0, 0, 0, 100, 1.19249e-06, 0, -1.19249e-06, 100, 0, 0, 0)
 mesh = SubResource("ArrayMesh_4wiri")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("2_38be4")
 
-[node name="StartGame_Label" type="Label3D" parent="."]
+[node name="StartGame_Label" type="Label3D" parent="." unique_id=267908142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -10.6309, 0)
 pixel_size = 0.2
 text = "Start Game"
 font = SubResource("SystemFont_rhcmj")
 outline_size = 0
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="StartGame_Label"]
+[node name="StaticBody3D2" type="StaticBody3D" parent="StartGame_Label" unique_id=1897217093]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StartGame_Label/StaticBody3D2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartGame_Label/StaticBody3D2" unique_id=1626465675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0194397, 0.302223, -3.276)
 shape = SubResource("BoxShape3D_s7n8e")
 
-[node name="HealthBar" type="Node" parent="StartGame_Label/StaticBody3D2"]
+[node name="HealthBar" type="Node" parent="StartGame_Label/StaticBody3D2" unique_id=157448350]
 script = ExtResource("4_s7n8e")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
-[node name="Extra_Label" type="Label3D" parent="."]
+[node name="Extra_Label" type="Label3D" parent="." unique_id=2115317868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -22.9831, 0)
 pixel_size = 0.2
 text = "Extra"
 font = SubResource("SystemFont_rhcmj")
 outline_size = 0
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="Extra_Label"]
+[node name="StaticBody3D2" type="StaticBody3D" parent="Extra_Label" unique_id=416616978]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Extra_Label/StaticBody3D2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Extra_Label/StaticBody3D2" unique_id=204500765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.211857, 0.302223, -3.276)
 shape = SubResource("BoxShape3D_5hhdc")
 
-[node name="HealthBar" type="Node" parent="Extra_Label/StaticBody3D2"]
+[node name="HealthBar" type="Node" parent="Extra_Label/StaticBody3D2" unique_id=1852383050]
 script = ExtResource("4_s7n8e")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
-[node name="Options_Label" type="Label3D" parent="."]
+[node name="Options_Label" type="Label3D" parent="." unique_id=1820217197]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -34.5383, 0)
 pixel_size = 0.2
 text = "Options"
 font = SubResource("SystemFont_rhcmj")
 outline_size = 0
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="Options_Label"]
+[node name="StaticBody3D2" type="StaticBody3D" parent="Options_Label" unique_id=237272079]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Options_Label/StaticBody3D2"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Options_Label/StaticBody3D2" unique_id=45316832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.211639, 0.302223, -3.276)
 shape = SubResource("BoxShape3D_bfvk1")
 
-[node name="HealthBar" type="Node" parent="Options_Label/StaticBody3D2"]
+[node name="HealthBar" type="Node" parent="Options_Label/StaticBody3D2" unique_id=891362313]
 script = ExtResource("4_s7n8e")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
 
-[node name="ExitGame_Label" type="Label3D" parent="."]
+[node name="ExitGame_Label" type="Label3D" parent="." unique_id=910225787]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.235359, -44.0883, 0)
 pixel_size = 0.2
 text = "Exit Game"
 font = SubResource("SystemFont_rhcmj")
 outline_size = 0
 
-[node name="StaticBody3D" type="StaticBody3D" parent="ExitGame_Label"]
+[node name="StaticBody3D" type="StaticBody3D" parent="ExitGame_Label" unique_id=1003440797]
 collision_layer = 16
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitGame_Label/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitGame_Label/StaticBody3D" unique_id=1438576764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.174927, 0.286022, -3.69104)
 shape = SubResource("BoxShape3D_ibxkv")
 
-[node name="HealthBar" type="Node" parent="ExitGame_Label/StaticBody3D"]
+[node name="HealthBar" type="Node" parent="ExitGame_Label/StaticBody3D" unique_id=775817597]
 script = ExtResource("4_s7n8e")
 _maxHealth = 1.0
 metadata/_custom_type_script = "uid://4nyulvei35mi"
