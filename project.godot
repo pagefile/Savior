@@ -91,6 +91,8 @@ Warp={
 3d_physics/layer_3="Projectile"
 3d_physics/layer_4="Human"
 3d_physics/layer_5="Enemy"
+3d_physics/layer_6="HurtBox"
+3d_physics/layer_7="HitBox"
 
 [physics]
 

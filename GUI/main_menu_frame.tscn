@@ -59,7 +59,7 @@ environment = SubResource("Environment_mbr4g")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76261, 2.5514)
 
 [node name="Savior Fighter" parent="." unique_id=952000695 instance=ExtResource("1_ngvh4")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -63.9976, -9.9591, -5.56939)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -50.9976, -9.9591, -5.5693893)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=742032232]
 stream = ExtResource("2_syaep")
