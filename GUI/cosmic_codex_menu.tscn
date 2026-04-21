@@ -2,50 +2,58 @@
 
 [ext_resource type="Script" uid="uid://bodniehi3g16q" path="res://Scripts/GUI/CosmicCodexScreen.cs" id="1_33gvu"]
 [ext_resource type="PackedScene" uid="uid://ddjeo3kkxd2ml" path="res://Meshes/Menus/Cosmic Codex Text.fbx" id="1_pmy5b"]
-[ext_resource type="Texture2D" uid="uid://dkutfpqfynj2j" path="res://icon.svg" id="2_uh1e2"]
-[ext_resource type="PackedScene" uid="uid://dr2sousat7n5c" path="res://Prefabs/abductor.tscn" id="3_g3571"]
-[ext_resource type="Theme" uid="uid://dmeu6kamyehw8" path="res://GUI/Themes/CCGUITheme.tres" id="4_tlw0v"]
+[ext_resource type="PackedScene" uid="uid://b1vhdy7kcp6vo" path="res://Meshes/Abductor.fbx" id="3_x4uvs"]
 [ext_resource type="Theme" uid="uid://cksfyunr0pu45" path="res://GUI/Themes/CCMenuPanelTheme.tres" id="5_rhfe3"]
+[ext_resource type="SystemFont" uid="uid://cbhryx3kqdtpy" path="res://GUI/Font Settings/SaviorConsolas.tres" id="7_x4uvs"]
 
 [sub_resource type="Environment" id="Environment_x4uvs"]
 background_mode = 1
 background_energy_multiplier = 0.0
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_g3571"]
-viewport_path = NodePath("ShipViewport")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5ixiy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cvlqa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0ok3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ue84p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6fs23"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vkh2i"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_heky1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1d0i4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0e1et"]
+
+[sub_resource type="Theme" id="Theme_vj6ag"]
+Button/font_sizes/font_size = 50
+Button/fonts/font = ExtResource("7_x4uvs")
+Button/styles/focus = SubResource("StyleBoxEmpty_5ixiy")
+Button/styles/hover = SubResource("StyleBoxEmpty_cvlqa")
+Button/styles/hover_mirrored = SubResource("StyleBoxEmpty_u0ok3")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_ue84p")
+Button/styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_6fs23")
+Button/styles/normal = SubResource("StyleBoxEmpty_vkh2i")
+Button/styles/normal_mirrored = SubResource("StyleBoxEmpty_heky1")
+Button/styles/pressed = SubResource("StyleBoxEmpty_1d0i4")
+Button/styles/pressed_mirrored = SubResource("StyleBoxEmpty_0e1et")
 
 [node name="CosmicCodexMenu" type="Node3D" unique_id=722083017 node_paths=PackedStringArray("_pedastel")]
 transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
 script = ExtResource("1_33gvu")
-_pedastel = NodePath("ShipViewport/Pedestal")
+_pedastel = NodePath("GUI/SingleBox/HBoxContainer/SubViewportContainer/ShipViewport/Pedestal")
 _pedastelRotationSpeed = 10.0
 ShipEnabled = false
 
 [node name="Cosmic Codex Text" parent="." unique_id=2007987454 instance=ExtResource("1_pmy5b")]
 transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 2.3816519, 0)
 
-[node name="ShipViewport" type="SubViewport" parent="." unique_id=191074350]
-own_world_3d = true
-size = Vector2i(1024, 802)
-
-[node name="Camera3D" type="Camera3D" parent="ShipViewport" unique_id=1867595651]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
-
-[node name="SpotLight3D" type="SpotLight3D" parent="ShipViewport/Camera3D" unique_id=2123077321]
-spot_range = 20.0
-spot_attenuation = 0.0
-spot_angle = 90.0
-
-[node name="Pedestal" type="Node3D" parent="ShipViewport" unique_id=2128780990]
-
-[node name="Abductor" parent="ShipViewport/Pedestal" unique_id=1583973680 instance=ExtResource("3_g3571")]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="ShipViewport" unique_id=1735966496]
-environment = SubResource("Environment_x4uvs")
-
 [node name="GUI" type="CanvasLayer" parent="." unique_id=263387315]
 
-[node name="Control" type="Control" parent="GUI" unique_id=1611506832]
+[node name="SingleBox" type="Control" parent="GUI" unique_id=424086083]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,80 +61,119 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Button" type="Button" parent="GUI/Control" unique_id=1107231015]
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/SingleBox" unique_id=1128307459]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.9480001
-anchor_top = 0.016
-anchor_right = 0.99100006
-anchor_bottom = 0.11000001
-offset_left = 0.83984375
-offset_top = -0.2800007
-offset_right = 0.27990723
-offset_bottom = 0.19998932
-icon = ExtResource("2_uh1e2")
-flat = true
-icon_alignment = 2
-vertical_icon_alignment = 0
-expand_icon = true
-
-[node name="MainPanel" type="Panel" parent="GUI/Control" unique_id=776831481]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.20500001
+anchor_top = 0.22900002
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -0.40000916
-theme = ExtResource("4_tlw0v")
+offset_top = -0.32002258
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GUI/Control/MainPanel" unique_id=1741446068]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.39800003
-anchor_bottom = 0.9250001
-offset_right = -724.16003
-offset_bottom = -771.22504
-
-[node name="3DViewPane" type="PanelContainer" parent="GUI/Control/MainPanel/HBoxContainer" unique_id=1037125066]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="GUI/SingleBox/HBoxContainer" unique_id=1734197820]
 layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="ShipViewport" type="SubViewport" parent="GUI/SingleBox/HBoxContainer/SubViewportContainer" unique_id=191074350]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(958, 828)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="GUI/SingleBox/HBoxContainer/SubViewportContainer/ShipViewport" unique_id=1867595651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+cull_mask = 1047555
+
+[node name="SpotLight3D" type="SpotLight3D" parent="GUI/SingleBox/HBoxContainer/SubViewportContainer/ShipViewport/Camera3D" unique_id=2123077321]
+spot_range = 20.0
+spot_attenuation = 0.0
+spot_angle = 90.0
+
+[node name="Pedestal" type="Node3D" parent="GUI/SingleBox/HBoxContainer/SubViewportContainer/ShipViewport" unique_id=2128780990]
+
+[node name="Abductor2" parent="GUI/SingleBox/HBoxContainer/SubViewportContainer/ShipViewport/Pedestal" unique_id=1641493967 instance=ExtResource("3_x4uvs")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="GUI/SingleBox/HBoxContainer/SubViewportContainer/ShipViewport" unique_id=1735966496]
+environment = SubResource("Environment_x4uvs")
+
+[node name="InformationPanel" type="PanelContainer" parent="GUI/SingleBox/HBoxContainer" unique_id=2078250093]
+layout_mode = 2
+size_flags_horizontal = 3
 theme = ExtResource("5_rhfe3")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GUI/Control/MainPanel/HBoxContainer/3DViewPane" unique_id=809875388]
+[node name="VBoxContainer" type="VBoxContainer" parent="GUI/SingleBox/HBoxContainer/InformationPanel" unique_id=756122000]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GUI/Control/MainPanel/HBoxContainer/3DViewPane/VBoxContainer" unique_id=509391305]
+[node name="HBoxContainer" type="HBoxContainer" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer" unique_id=1310418962]
 layout_mode = 2
 
-[node name="ButtonLeft" type="Button" parent="GUI/Control/MainPanel/HBoxContainer/3DViewPane/VBoxContainer/HBoxContainer" unique_id=1287359588]
+[node name="PrevButton" type="Button" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer/HBoxContainer" unique_id=330880188]
 layout_mode = 2
 text = "<"
 
-[node name="LabelShipName" type="Label" parent="GUI/Control/MainPanel/HBoxContainer/3DViewPane/VBoxContainer/HBoxContainer" unique_id=447110900]
+[node name="ShipName" type="Label" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer/HBoxContainer" unique_id=765442671]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Ship Name"
+text = "Abductor"
 horizontal_alignment = 1
 
-[node name="ButtonRight" type="Button" parent="GUI/Control/MainPanel/HBoxContainer/3DViewPane/VBoxContainer/HBoxContainer" unique_id=1657829161]
+[node name="NextButton" type="Button" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer/HBoxContainer" unique_id=547059140]
 layout_mode = 2
 text = ">"
 
-[node name="TextureRect" type="TextureRect" parent="GUI/Control/MainPanel/HBoxContainer/3DViewPane/VBoxContainer" unique_id=1619208928]
+[node name="KillSeparator1" type="HSeparator" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer" unique_id=1349307508]
 layout_mode = 2
-size_flags_vertical = 4
-texture = SubResource("ViewportTexture_g3571")
 
-[node name="InformationPanel" type="PanelContainer" parent="GUI/Control/MainPanel/HBoxContainer" unique_id=1374444941]
+[node name="KillCount" type="Label" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer" unique_id=389976160]
 layout_mode = 2
-theme = ExtResource("5_rhfe3")
+text = "Killed: 20"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="GUI/Control/MainPanel/HBoxContainer/InformationPanel" unique_id=1536735850]
-custom_minimum_size = Vector2(850, 0)
+[node name="KilledCount" type="Label" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer" unique_id=1555231864]
 layout_mode = 2
+text = "Killed By: 200"
+
+[node name="KillSeparator2" type="HSeparator" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer" unique_id=1272367578]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GUI/SingleBox/HBoxContainer/InformationPanel/VBoxContainer" unique_id=1190233304]
+layout_mode = 2
+size_flags_vertical = 3
 bbcode_enabled = true
 text = "The Abductor is a ship that abducts. Who'da thunk?
 [b]Here's some bold text[/b]
 [i]Here's some italic text[/i]
-[u]Here's some underlined text[/u]"
+[u]Here's some underlined text[/u]
+we need
+some lines of
+text so it makes
+a scroll
+bar to 
+display so
+we
+can
+see it
+and
+modify it
+and 
+see how
+it
+looks"
 
-[connection signal="pressed" from="GUI/Control/Button" to="." method="ExitCosmicCodex"]
+[node name="Button" type="Button" parent="GUI" unique_id=1283595661]
+anchors_preset = -1
+anchor_left = 0.97400004
+anchor_top = 0.019000001
+anchor_right = 0.984
+anchor_bottom = 0.048
+offset_left = 0.9199219
+offset_top = 0.47999954
+offset_right = -0.2800293
+offset_bottom = 0.15999985
+size_flags_horizontal = 4
+theme = SubResource("Theme_vj6ag")
+text = "X"
+
+[connection signal="pressed" from="GUI/Button" to="." method="ExitCosmicCodex"]

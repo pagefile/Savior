@@ -26,7 +26,6 @@ shape = SubResource("BoxShape3D_56cvu")
 
 [node name="MiniMapBlip" type="MeshInstance3D" parent="." unique_id=585893826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
-visible = false
 layers = 8
 material_override = ExtResource("1_gvjd2")
 mesh = SubResource("SphereMesh_mvni4")
@@ -55,4 +54,9 @@ shape = SubResource("BoxShape3D_gvjd2")
 
 [node name="Abductor2" parent="." unique_id=1829122280 instance=ExtResource("1_56cvu")]
 
+[node name="Abductor" parent="Abductor2" index="0"]
+layers = 2
+
 [connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
+
+[editable path="Abductor2"]

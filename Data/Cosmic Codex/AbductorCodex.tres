@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CodexEntry" format=3 uid="uid://0e1ly4lbjlj8"]
+
+[ext_resource type="Script" uid="uid://deu2ndlr14ldy" path="res://Scripts/Resources/CodexEntry.cs" id="1_lspc5"]
+[ext_resource type="PackedScene" uid="uid://b1vhdy7kcp6vo" path="res://Meshes/Abductor.fbx" id="1_mbi61"]
+
+[resource]
+script = ExtResource("1_lspc5")
+_name = "Abductor"
+_description = "The largest part of the alien fleet, the primary aim of these ships is to abduct humans. Once out of range of combat it assimilates them into the ship systems which greatly increases performance and threat level.
+"
+_model = ExtResource("1_mbi61")
+_modelOffset = Vector3(0, 1, 0)
+metadata/_custom_type_script = "uid://deu2ndlr14ldy"

@@ -37,10 +37,14 @@ metadata/_custom_type_script = "uid://4nyulvei35mi"
 
 [node name="human" parent="." unique_id=602522759 instance=ExtResource("1_gb112")]
 
+[node name="Cube_001" parent="human" index="0"]
+layers = 16
+
 [node name="Radar Blip" type="MeshInstance3D" parent="." unique_id=2083036686]
-visible = false
 layers = 8
 material_override = ExtResource("2_etdns")
 mesh = SubResource("SphereMesh_gb112")
 
 [connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
+
+[editable path="human"]

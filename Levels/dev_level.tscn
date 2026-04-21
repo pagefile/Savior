@@ -122,5 +122,38 @@ shape = SubResource("BoxShape3D_t28n7")
 [node name="Human" parent="." unique_id=63084338 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057, -15.557)
 
+[node name="Human2" parent="." unique_id=846168977 instance=ExtResource("5_iv34s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.119987, 41.347622)
+
+[node name="Human3" parent="." unique_id=755494048 instance=ExtResource("5_iv34s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057003, -178.92828)
+
+[node name="Human4" parent="." unique_id=1661015272 instance=ExtResource("5_iv34s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.060173, -327.27136)
+
+[node name="Human5" parent="." unique_id=1826918481 instance=ExtResource("5_iv34s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.060173, 274.7884)
+
 [node name="Abductor" parent="." unique_id=604798297 instance=ExtResource("6_wqgw0")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 1.79031, -42.2208)
+
+[node name="Abductor7" parent="." unique_id=1583973680 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.527428e-06, 22.344685, 175.7413)
+
+[node name="Abductor8" parent="." unique_id=917021941 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.604127e-05, -14.910133, 324.76056)
+
+[node name="Abductor2" parent="." unique_id=1605008619 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.9255666e-06, 52.236916, -109.14993)
+
+[node name="Abductor3" parent="." unique_id=1580293951 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.0566973e-05, 20.270744, -283.9649)
+
+[node name="Abductor4" parent="." unique_id=503907949 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.6092994e-05, 4.5409775, -410.3855)
+
+[node name="Abductor5" parent="." unique_id=1155942146 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.9632706e-05, 34.25274, -491.36462)
+
+[node name="Abductor6" parent="." unique_id=801714590 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.3910918e-05, 52.312828, -589.23865)
