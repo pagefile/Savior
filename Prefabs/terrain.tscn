@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://b1waedbfjffp0"]
+[gd_scene format=4 uid="uid://b1waedbfjffp0"]
 
 [ext_resource type="Material" uid="uid://bc0jhivq1wf2o" path="res://Materials/terrain_mat.tres" id="1_h0k1d"]
 
