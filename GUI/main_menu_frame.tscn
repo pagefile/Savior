@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://4mly6nb2rjop"]
+
+[ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_ngvh4"]
+[ext_resource type="Script" uid="uid://c51ijrtd2b4n5" path="res://Scripts/GUI/MainMenuFrame.cs" id="1_syaep"]
+[ext_resource type="PackedScene" uid="uid://c8spfefe46y5m" path="res://GUI/main_menu.tscn" id="2_mbr4g"]
+[ext_resource type="AudioStream" uid="uid://cb65kn7baic3i" path="res://Audio/Music/main.wav" id="2_syaep"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hv7xi"]
+size = Vector3(5.37459, 120.769, 20.7921)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7yd6l"]
+size = Vector3(208.165, 2.71069, 24.6671)
+
+[sub_resource type="Environment" id="Environment_mbr4g"]
+background_mode = 1
+tonemap_mode = 4
+glow_enabled = true
+glow_levels/1 = 16.0
+glow_levels/2 = 7.37
+glow_levels/3 = 0.0
+glow_normalized = true
+glow_blend_mode = 4
+glow_hdr_threshold = 0.0
+
+[node name="MainMenuFrame" type="Node3D" unique_id=1306407641 node_paths=PackedStringArray("_menuShip")]
+script = ExtResource("1_syaep")
+_defaultMenu = ExtResource("2_mbr4g")
+_menuShip = NodePath("Savior Fighter")
+
+[node name="MainCamera" type="Camera3D" parent="." unique_id=317267591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 42.941)
+cull_mask = 1047559
+projection = 1
+size = 120.0
+
+[node name="Ship Bounds" type="StaticBody3D" parent="." unique_id=1170710544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.0511, 23.1508, -9.91821e-05)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ship Bounds" unique_id=1866246010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 143.457, -22.7975, -4.59282)
+shape = SubResource("BoxShape3D_hv7xi")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ship Bounds" unique_id=503932359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.2019, -22.7975, -4.59282)
+shape = SubResource("BoxShape3D_hv7xi")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Ship Bounds" unique_id=1464395351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.9323, 36.4338, 0.109375)
+shape = SubResource("BoxShape3D_7yd6l")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Ship Bounds" unique_id=482758307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.9323, -82.6751, -7.25394)
+shape = SubResource("BoxShape3D_7yd6l")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=902205559]
+environment = SubResource("Environment_mbr4g")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1256248225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76261, 2.5514)
+
+[node name="Savior Fighter" parent="." unique_id=952000695 instance=ExtResource("1_ngvh4")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -50.9976, -9.9591, -5.5693893)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=742032232]
+stream = ExtResource("2_syaep")
+autoplay = true

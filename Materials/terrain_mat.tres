@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bc0jhivq1wf2o"]
+
+[resource]
+albedo_color = Color(0.353891, 0.139662, 2.40654e-08, 1)
+metallic_specular = 0.0
+backlight_enabled = true
+backlight = Color(0.43134, 0.43134, 0.43134, 1)
+grow = true

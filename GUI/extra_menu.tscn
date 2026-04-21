@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://t0kedufo0d3h"]
+
+[ext_resource type="Script" uid="uid://bnuiot4bcxm28" path="res://Scripts/GUI/ExtraMenu.cs" id="1_m7k2p"]
+[ext_resource type="PackedScene" uid="uid://deweityhvf6ek" path="res://GUI/cosmic_codex_menu.tscn" id="2_cecao"]
+[ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="6_ijjsn"]
+[ext_resource type="PackedScene" uid="uid://cbwx6gjtp44bx" path="res://Meshes/Menus/extra_title.fbx" id="8_s1h34"]
+
+[sub_resource type="SystemFont" id="SystemFont_rhcmj"]
+font_names = PackedStringArray("Consolas")
+subpixel_positioning = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7n8e"]
+size = Vector3(41.9368, 7.73415, 17.4001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5hhdc"]
+size = Vector3(21.8052, 7.73415, 17.4001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bfvk1"]
+size = Vector3(16.0064, 7.73415, 17.4001)
+
+[node name="ExtraMenu" type="Node3D" unique_id=129541044]
+script = ExtResource("1_m7k2p")
+_cosmicCodexScreen = ExtResource("2_cecao")
+
+[node name="TitleExtra" parent="." unique_id=1098073515 instance=ExtResource("8_s1h34")]
+transform = Transform3D(11.5, 0, 0, 0, 11.5, 0, 0, 0, 11.5, 0, 26.772, 0)
+
+[node name="Codex_Label" type="Label3D" parent="." unique_id=1114294821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.756, 0)
+pixel_size = 0.2
+text = "Cosmic Codex"
+font = SubResource("SystemFont_rhcmj")
+outline_size = 0
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Codex_Label" unique_id=1110814526]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Codex_Label/StaticBody3D2" unique_id=1790208562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0859623, 0.302223, -3.276)
+shape = SubResource("BoxShape3D_s7n8e")
+
+[node name="HealthBar" type="Node" parent="Codex_Label/StaticBody3D2" unique_id=360311485]
+script = ExtResource("6_ijjsn")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
+[node name="Cheats_Label" type="Label3D" parent="." unique_id=1271992295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -21.108, 0)
+pixel_size = 0.2
+text = "Cheats"
+font = SubResource("SystemFont_rhcmj")
+outline_size = 0
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Cheats_Label" unique_id=1530940355]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cheats_Label/StaticBody3D2" unique_id=233605062]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.522637, 0.302223, -3.276)
+shape = SubResource("BoxShape3D_5hhdc")
+
+[node name="HealthBar" type="Node" parent="Cheats_Label/StaticBody3D2" unique_id=146328347]
+script = ExtResource("6_ijjsn")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
+[node name="Back_Label" type="Label3D" parent="." unique_id=1656002146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32.664, 0)
+pixel_size = 0.2
+text = "Back"
+font = SubResource("SystemFont_rhcmj")
+outline_size = 0
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Back_Label" unique_id=154277925]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Back_Label/StaticBody3D2" unique_id=655408236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.285216, 0.302223, -3.276)
+shape = SubResource("BoxShape3D_bfvk1")
+
+[node name="HealthBar" type="Node" parent="Back_Label/StaticBody3D2" unique_id=815465485]
+script = ExtResource("6_ijjsn")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
+[connection signal="HealthDepleted" from="Codex_Label/StaticBody3D2/HealthBar" to="." method="on_codex_selected"]
+[connection signal="HealthDepleted" from="Back_Label/StaticBody3D2/HealthBar" to="." method="on_back_selected"]

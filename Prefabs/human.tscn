@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cmm374s7qkyyp"]
+
+[ext_resource type="PackedScene" uid="uid://ci4gxwdpq4hui" path="res://Meshes/human.fbx" id="1_gb112"]
+[ext_resource type="Material" uid="uid://cmtkjffx7nruo" path="res://Materials/humanBlip_mat.tres" id="2_etdns"]
+[ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="3_v6qnf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v6qnf"]
+size = Vector3(3.8417976, 5.9828496, 1.7864845)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6fn1w"]
+size = Vector3(1, 5.805176, 1.8053131)
+
+[sub_resource type="SphereMesh" id="SphereMesh_gb112"]
+radius = 3.0
+height = 6.0
+
+[node name="Human" type="CharacterBody3D" unique_id=846168977]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1567752878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.14624056, -0.0025334358, -0.020042807)
+shape = SubResource("BoxShape3D_v6qnf")
+
+[node name="HurtBox" type="Area3D" parent="." unique_id=1303769335]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=878672161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1027832, 0.00919342)
+shape = SubResource("BoxShape3D_6fn1w")
+
+[node name="HealthBar" type="Node" parent="HurtBox" unique_id=761089640]
+script = ExtResource("3_v6qnf")
+_maxHealth = 1.0
+metadata/_custom_type_script = "uid://4nyulvei35mi"
+
+[node name="human" parent="." unique_id=602522759 instance=ExtResource("1_gb112")]
+
+[node name="Cube_001" parent="human" index="0"]
+layers = 16
+
+[node name="Radar Blip" type="MeshInstance3D" parent="." unique_id=2083036686]
+layers = 8
+material_override = ExtResource("2_etdns")
+mesh = SubResource("SphereMesh_gb112")
+
+[connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
+
+[editable path="human"]
