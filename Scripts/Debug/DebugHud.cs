@@ -28,7 +28,7 @@ public partial class DebugHud : CanvasLayer
         {
             _lastKeyState = false;
         }
-            
+
         _fpsCounter.Text = "FPS: " + Engine.Singleton.GetFramesPerSecond();
 	}
 }

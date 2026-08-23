@@ -19,6 +19,8 @@ public partial class SaviorFighter : CharacterBody3D
     private Marker3D _laserPoint;
     [Export]
     private PackedScene _laserProjectile;
+    [Export]
+    private MeshInstance3D _shipMesh;   // Used for wrapping visual elements
 
     [Signal]
     public delegate void DirectionChangedEventHandler(float direction);
@@ -36,6 +38,10 @@ public partial class SaviorFighter : CharacterBody3D
         get { return Math.Abs(Velocity.Z) / _maxSpeed; }
     }
 
+    public override void _Ready()
+    {
+        
+    }
     public override void _Process(double delta)
     {
         if(Input.IsActionJustPressed("Shoot"))
@@ -59,7 +65,7 @@ public partial class SaviorFighter : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
 	{
-		Vector3 velocity = Velocity;
+        Vector3 velocity = Velocity;
         float speed = velocity.Length();
         float scale = 1f;
 
@@ -105,8 +111,8 @@ public partial class SaviorFighter : CharacterBody3D
 		MoveAndSlide();
 	}
 
-    // Shooty tooty
-    public void ShootLaser()
+// Shooty tooty
+public void ShootLaser()
     {
         Projectile projectile = _laserProjectile.Instantiate<Projectile>();
         projectile.Position = _laserPoint.GlobalPosition;

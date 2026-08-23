@@ -19,15 +19,19 @@ run/main_scene="uid://4mly6nb2rjop"
 config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://bsu3c5f0ycfeo"
+
 [autoload]
 
 DebugHud="*res://GUI/Debug/DebugHUD.tscn"
+SaviorGame="*uid://dp53y1ipcfbts"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=3
 
 [dotnet]
 

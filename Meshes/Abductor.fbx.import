@@ -41,8 +41,8 @@ _subresources={
 "materials": {
 "ImphenziaPixPal": {
 "use_external/enabled": true,
-"use_external/fallback_path": "res://Imphenzia/PixPal/Materials/ImphenziaPixPal_Mat.tres",
-"use_external/path": "uid://qp6ekgvn36f8"
+"use_external/fallback_path": "res://Materials/savior_shader.tres",
+"use_external/path": "uid://dyrrqbccdduvu"
 }
 }
 }

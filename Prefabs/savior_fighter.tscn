@@ -5,7 +5,9 @@
 [ext_resource type="Material" uid="uid://6v60jf5ragwa" path="res://Materials/gradientPalette_mat.tres" id="3_wgvhs"]
 [ext_resource type="PackedScene" uid="uid://dc83crk16a6la" path="res://Prefabs/laserProjectile.tscn" id="4_8atf5"]
 [ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="5_bm230"]
+[ext_resource type="Script" uid="uid://bqvdhnpb8y6uq" path="res://Scripts/System/visual_wrapper.gd" id="5_eeq0v"]
 [ext_resource type="Material" uid="uid://8xu4po5hbcwm" path="res://Materials/playerBlip_mat.tres" id="6_1cijj"]
+[ext_resource type="Script" uid="uid://cga8pkgh25cwo" path="res://Scripts/System/World_Wrapper.gd" id="7_0nn06"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r4cj2"]
 size = Vector3(9.79519, 2.65179, 11.5925)
@@ -14,7 +16,7 @@ size = Vector3(9.79519, 2.65179, 11.5925)
 radius = 5.0
 height = 10.0
 
-[node name="Savior Fighter" type="CharacterBody3D" unique_id=189185683 node_paths=PackedStringArray("_laserPoint")]
+[node name="Savior Fighter" type="CharacterBody3D" unique_id=189185683 node_paths=PackedStringArray("_laserPoint", "_shipMesh")]
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
@@ -26,10 +28,17 @@ _dragFactor = 0.75
 _verticalSpeed = 50.0
 _laserPoint = NodePath("LaserPoint")
 _laserProjectile = ExtResource("4_8atf5")
+_shipMesh = NodePath("Visuals/Mesh/Fighter")
 
-[node name="Mesh" parent="." unique_id=626413580 instance=ExtResource("1_u573v")]
+[node name="Visuals" type="Node3D" parent="." unique_id=1243013381]
 
-[node name="Fighter" parent="Mesh" index="0"]
+[node name="VisualWrapper" type="Node3D" parent="Visuals" unique_id=1831133074]
+script = ExtResource("5_eeq0v")
+metadata/_custom_type_script = "uid://bqvdhnpb8y6uq"
+
+[node name="Mesh" parent="Visuals" unique_id=626413580 instance=ExtResource("1_u573v")]
+
+[node name="Fighter" parent="Visuals/Mesh" index="0" unique_id=1637249741]
 layers = 2
 material_override = ExtResource("3_wgvhs")
 
@@ -50,4 +59,8 @@ layers = 8
 material_override = ExtResource("6_1cijj")
 mesh = SubResource("SphereMesh_bm230")
 
-[editable path="Mesh"]
+[node name="WorldWrapper" type="Node3D" parent="." unique_id=1008195821]
+script = ExtResource("7_0nn06")
+metadata/_custom_type_script = "uid://cga8pkgh25cwo"
+
+[editable path="Visuals/Mesh"]

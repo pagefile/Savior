@@ -41,12 +41,19 @@ public partial class ClassicCamera : Camera3D
         {
             _targetOffset = _currentOffset;
         }
+        Vector3 targetPosition = _followObject.GlobalPosition;
+        targetPosition.Z += _targetOffset * _direction;
+        Vector3 wrappedVectorTo = SaviorGame.Instance.WrappedVectorTo(GlobalPosition, targetPosition);
+        targetPosition = GlobalPosition + wrappedVectorTo;
+        wrappedVectorTo = targetPosition - GlobalPosition;
+        float moveDirection = Mathf.Sign(wrappedVectorTo.Z);
+
         float targetOffsetDirection = _targetOffset * _direction;
-        float moveDirection = Mathf.Sign((_followObject.Position.Z + targetOffsetDirection) - Position.Z);
-        //if(!Mathf.IsEqualApprox(Mathf.Sign(moveDirection), Mathf.Sign(_direction)))
-        //{
-        //    return;
-        //}
+        //float moveDirection = Mathf.Sign((_followObject.Position.Z + targetOffsetDirection) - Position.Z);
+        if(!Mathf.IsEqualApprox(Mathf.Sign(moveDirection), Mathf.Sign(_direction)))
+        {
+            return;
+        }
         Vector3 newPos = Position;
         newPos.Z += moveDirection * _moveSpeed * (float)delta;
         if(Mathf.Abs(newPos.Z - Position.Z) > Mathf.Abs(((_followObject.Position.Z + targetOffsetDirection) - Position.Z)))

@@ -52,9 +52,9 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0211682, -0.605776, 0.000976563)
 shape = SubResource("BoxShape3D_gvjd2")
 
-[node name="Abductor2" parent="." unique_id=1829122280 instance=ExtResource("1_56cvu")]
+[node name="Abductor2" parent="." unique_id=1632007791 instance=ExtResource("1_56cvu")]
 
-[node name="Abductor" parent="Abductor2" index="0"]
+[node name="Abductor" parent="Abductor2" index="0" unique_id=1395623092]
 layers = 2
 
 [connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
