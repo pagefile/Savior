@@ -63,4 +63,6 @@ mesh = SubResource("SphereMesh_bm230")
 script = ExtResource("7_0nn06")
 metadata/_custom_type_script = "uid://cga8pkgh25cwo"
 
+[connection signal="on_wrap" from="WorldWrapper" to="Visuals/VisualWrapper" method="on_world_wrap"]
+
 [editable path="Visuals/Mesh"]

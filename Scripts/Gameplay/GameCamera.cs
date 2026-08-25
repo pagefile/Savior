@@ -36,14 +36,10 @@ public partial class GameCamera : Camera3D
     private Vector3 GetTargetPosition()
     {
         Vector3 targetPosition = Position;
-        targetPosition.Z = _followObject.Position.Z + _targetOffset * -Mathf.Sign(_followObject.Basis.Z.Z);
-        // We only want the Z position here. For the game objects like ships and AI it's not a problem
-        // because they are all on the same plane, but the camera is further back, so this function will
-        // corrupt the camera's X and Y positions, so we save them. Not optimal but this game
-        // isn't exactly going to be heavy
+        Vector3 followObjPosition = _followObject.GetGlobalTransformInterpolated().Origin;
+        //Vector3 followObjPosition = _followObject.GlobalPosition;
+        targetPosition.Z = followObjPosition.Z + _targetOffset * -Mathf.Sign(_followObject.Basis.Z.Z);
         Vector3 vecTo = SaviorGame.Instance.WrappedVectorTo(Position, targetPosition);
-        //vecTo.X = 0f;
-        //vecTo.Y = 0f;
         targetPosition = Position + vecTo;
         _targetPositionMesh.Position = new Vector3(0f, targetPosition.Y, targetPosition.Z);
         return targetPosition;

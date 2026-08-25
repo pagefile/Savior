@@ -4,11 +4,13 @@ class_name VisualWrapper
 # Add this node as a child to any node to have it appear across the world boundary
 # so the world looks seamless as the camera approaches the edges
 
-# This is the orginal parent of the visual. This needed because we need
+# This is the orginal parent of the visual. This is needed because we need
 # the position of the actual game object to properly position the visual
 var game_object_parent : Node3D
 var visual : Node3D
 var last_position : Vector3
+var manual_interpolation : bool = false
+var velocity : Vector3		# used for manual interpolation after world wrapping
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -20,12 +22,32 @@ func _ready():
 	last_position = visual.global_position
 	game_object_parent = visual.get_parent();
 	visual.call_deferred("reparent", get_tree().current_scene)
+	visual.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	get_tree().physics_frame.connect(on_physics_frame)
+	# Make sure this goes last
+	process_priority = 2147483648
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(_delta):
-	visual.global_position = SaviorGame.GetWrappedPosition(game_object_parent.global_position)
-	if last_position.distance_squared_to(global_position) > pow(SaviorGame.ZBoundary, 2) :
-		print("Resetting Interpolation")
-		visual.reset_physics_interpolation()
-	last_position = global_position
+func _process(_delta):
+	if manual_interpolation:
+		# Update the position ourself since there's no physics interpolation going on right now
+		visual.global_position += velocity
+	else:
+		visual.global_position = SaviorGame.GetWrappedPosition(game_object_parent.get_global_transform_interpolated().origin)
+		velocity = visual.global_position - last_position
+		last_position = global_position
+
+func on_physics_frame():
+	manual_interpolation = false
+
+func on_world_wrap():
+	# When a game object is world wrapped, physics interpolation is reset.
+	# This is a problem for seamless world wrapping because it8 means there's
+	# no interpolation data until the next physics tick. This means the game
+	# object's interpolated position remains stationary until the next tick when
+	# it's position changes. So on world wrap, until the next physics tick, we
+	# manually update the visual's position.
+	# set_deffered() is used here to ensure that manual_interpolation doesn't get
+	# reset the same frame it is set
+	set_deferred("manual_interpolation", true)

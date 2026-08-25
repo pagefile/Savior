@@ -39,6 +39,10 @@ public partial class SaviorGame : Node
         return transPos;
     }
 
+    // TODO: Rename this function or refactor it. Either this needs to be
+    // a camera specific function, or change this to get the position
+    // ralative to another (as that's what's needed for AI to function
+    // properly)
     // Returns the wrapped position of the given postion according to the
     // main camera postion
     public Vector3 GetWrappedPosition(Vector3 position)

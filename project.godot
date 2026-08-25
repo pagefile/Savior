@@ -28,10 +28,15 @@ buses/default_bus_layout="uid://bsu3c5f0ycfeo"
 DebugHud="*res://GUI/Debug/DebugHUD.tscn"
 SaviorGame="*uid://dp53y1ipcfbts"
 
+[debug_draw_3d]
+
+settings/addon_root_folder="res://addons/debug_draw_3d"
+
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
 
 [dotnet]
 
@@ -83,6 +88,10 @@ Warp={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194325,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
+DebugHUD={
+"deadzone": 0.2,
+"events": []
+}
 
 [layer_names]
 
@@ -101,4 +110,5 @@ Warp={
 
 [physics]
 
+3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
