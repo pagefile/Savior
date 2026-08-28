@@ -24,6 +24,20 @@ func _ready():
 	visual.call_deferred("reparent", get_tree().current_scene)
 	visual.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	get_tree().physics_frame.connect(on_physics_frame)
+	var remote_transform = RemoteTransform3D.new()
+	remote_transform.update_position = false
+	remote_transform.update_rotation = true
+	remote_transform.update_scale = true
+	(func():
+		# Deffered operations are done here because we need get_path() to return
+		# the reparented path rather than the path before the reparent()
+		# calling remote_transform.set_deferred("remote_path", visual.get_path())
+		# sets remote_path at the end of the frame, but get_path() is called in
+		# ready and has the wrong value
+		game_object_parent.add_child(remote_transform)
+		remote_transform.remote_path = visual.get_path()
+	).call_deferred()
+	
 	# Make sure this goes last
 	process_priority = 2147483648
 
