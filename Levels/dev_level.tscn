@@ -72,13 +72,6 @@ cull_mask = 1047561
 projection = 1
 size = 150.0
 
-[node name="ParentCamera" type="Camera3D" parent="Savior Fighter" unique_id=1097750584]
-physics_interpolation_mode = 1
-transform = Transform3D(-4.371163e-08, 0, 1, 0, 1, 0, -1, 0, -4.371163e-08, 215.746, 23.3657, -8.91935e-06)
-cull_mask = 1048567
-projection = 1
-size = 150.0
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1990494507]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.6165, 0, 0)
 sky_mode = 1
