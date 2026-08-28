@@ -12,9 +12,6 @@ public partial class GameCamera : Camera3D
     [Export]
     private float _cameraStiffness;
 
-    [Export]
-    private MeshInstance3D _targetPositionMesh;
-
     // Called when the node enters the scene tree for the first time.
     public override void _Ready()
     {
@@ -41,7 +38,6 @@ public partial class GameCamera : Camera3D
         targetPosition.Z = followObjPosition.Z + _targetOffset * -Mathf.Sign(_followObject.Basis.Z.Z);
         Vector3 vecTo = SaviorGame.Instance.WrappedVectorTo(Position, targetPosition);
         targetPosition = Position + vecTo;
-        _targetPositionMesh.Position = new Vector3(0f, targetPosition.Y, targetPosition.Z);
         return targetPosition;
     }
 }

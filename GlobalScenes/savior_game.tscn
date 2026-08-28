@@ -4,4 +4,4 @@
 
 [node name="SaviorGame" type="Node" unique_id=571147399]
 script = ExtResource("1_c0f0e")
-WorldSize = 300.0
+WorldSize = 1000.0

@@ -3,24 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_nfei8"]
 [ext_resource type="Script" uid="uid://bfo7qyraw828v" path="res://Scripts/Gameplay/GameCamera.cs" id="1_v4iat"]
 [ext_resource type="Script" uid="uid://cga8pkgh25cwo" path="res://Scripts/System/World_Wrapper.gd" id="3_hiy0m"]
-[ext_resource type="PackedScene" uid="uid://b1waedbfjffp0" path="res://Prefabs/terrain.tscn" id="4_t28n7"]
 [ext_resource type="PackedScene" uid="uid://cmm374s7qkyyp" path="res://Prefabs/human.tscn" id="5_iv34s"]
 [ext_resource type="PackedScene" uid="uid://dr2sousat7n5c" path="res://Prefabs/abductor.tscn" id="6_wqgw0"]
+[ext_resource type="PackedScene" uid="uid://dw8fbdbnfbmuj" path="res://Prefabs/terrain.tscn" id="7_hiy0m"]
 
 [sub_resource type="Environment" id="Environment_t28n7"]
 background_mode = 1
 tonemap_mode = 4
 glow_enabled = true
-
-[sub_resource type="SphereMesh" id="SphereMesh_hiy0m"]
-radius = 3.0
-height = 6.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmscu"]
-albedo_color = Color(0, 0, 0, 1)
-emission_enabled = true
-emission = Color(0, 1.8247963, 0, 1)
-emission_energy_multiplier = 2.0
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_t28n7"]
 viewport_path = NodePath("Savior Fighter/Minimap Viewport")
@@ -28,22 +18,12 @@ viewport_path = NodePath("Savior Fighter/Minimap Viewport")
 [sub_resource type="BoxShape3D" id="BoxShape3D_t28n7"]
 size = Vector3(100, 1, 1100)
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_hiy0m"]
-radius = 1.4
-height = 116.84
-
-[node name="Node3D" type="Node3D" unique_id=847513650]
+[node name="DevLevel" type="Node3D" unique_id=847513650]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=846967660]
 environment = SubResource("Environment_t28n7")
 
-[node name="CameraTargetPosition" type="MeshInstance3D" parent="." unique_id=98279744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.281128, 0)
-visible = false
-mesh = SubResource("SphereMesh_hiy0m")
-surface_material_override/0 = SubResource("StandardMaterial3D_xmscu")
-
-[node name="SpringCamera" type="Camera3D" parent="." unique_id=1677432959 node_paths=PackedStringArray("_followObject", "_targetPositionMesh")]
+[node name="SpringCamera" type="Camera3D" parent="." unique_id=1677432959 node_paths=PackedStringArray("_followObject")]
 physics_interpolation_mode = 1
 transform = Transform3D(-4.41977e-08, 0, 1.01112, 0, 1.01112, 0, -1.01112, 0, -4.41977e-08, 215.746, 23.3657, -8.91935e-06)
 cull_mask = 1048567
@@ -54,7 +34,6 @@ script = ExtResource("1_v4iat")
 _followObject = NodePath("../Savior Fighter")
 _targetOffset = 60.0
 _cameraStiffness = 3.0
-_targetPositionMesh = NodePath("../CameraTargetPosition")
 
 [node name="WorldWrapper" type="Node3D" parent="SpringCamera" unique_id=1358593405]
 script = ExtResource("3_hiy0m")
@@ -66,27 +45,23 @@ physics_interpolation_mode = 1
 [node name="Minimap Viewport" type="SubViewport" parent="Savior Fighter" unique_id=1277277608]
 size = Vector2i(2048, 512)
 
-[node name="MiniMapCamera" type="Camera3D" parent="Savior Fighter/Minimap Viewport" unique_id=1645063510]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 120.496, 13.3447, 0)
+[node name="MiniMapCamera" type="Camera3D" parent="Savior Fighter/Minimap Viewport" unique_id=1645063510 node_paths=PackedStringArray("_followObject")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 266.19775, 0, -3.221306e-06)
 cull_mask = 1047561
 projection = 1
 size = 150.0
+script = ExtResource("1_v4iat")
+_followObject = NodePath("../..")
+_targetOffset = 60.0
+_cameraStiffness = 30.0
+
+[node name="WorldWrapper" type="Node3D" parent="Savior Fighter/Minimap Viewport/MiniMapCamera" unique_id=1417435655]
+script = ExtResource("3_hiy0m")
+metadata/_custom_type_script = "uid://cga8pkgh25cwo"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1990494507]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.6165, 0, 0)
 sky_mode = 1
-
-[node name="terrain" parent="." unique_id=441614064 instance=ExtResource("4_t28n7")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, 0)
-visible = false
-
-[node name="terrain3" parent="." unique_id=670637789 instance=ExtResource("4_t28n7")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, 2000)
-visible = false
-
-[node name="terrain2" parent="." unique_id=1582317723 instance=ExtResource("4_t28n7")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -973.721, -12.005, -2000)
-visible = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1205498208]
 
@@ -132,34 +107,42 @@ shape = SubResource("BoxShape3D_t28n7")
 
 [node name="Human" parent="." unique_id=63084338 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057, -15.557)
-visible = false
 
 [node name="Human2" parent="." unique_id=846168977 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.119987, 41.347622)
-visible = false
 
 [node name="Human3" parent="." unique_id=755494048 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057003, -178.92828)
-visible = false
 
 [node name="Human4" parent="." unique_id=1661015272 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.060173, -327.27136)
-visible = false
+
+[node name="Human6" parent="." unique_id=1269157641 instance=ExtResource("5_iv34s")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32.4664, -471.64713)
 
 [node name="Human5" parent="." unique_id=1826918481 instance=ExtResource("5_iv34s")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.060173, 274.7884)
-visible = false
 
 [node name="Abductor" parent="." unique_id=604798297 instance=ExtResource("6_wqgw0")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 1.79031, -42.2208)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, -14.022022, 68.21791)
+
+[node name="Abductor3" parent="." unique_id=1583973680 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, 47.009537, 239.50005)
+
+[node name="Abductor4" parent="." unique_id=2025555421 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, 14.853119, 400.2821)
+
+[node name="Abductor5" parent="." unique_id=1403631758 instance=ExtResource("6_wqgw0")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, -7.4594955, -425.94104)
 
 [node name="Abductor2" parent="." unique_id=1605008619 instance=ExtResource("6_wqgw0")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.9255666e-06, 52.236916, -109.14993)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1190209120]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -44.766144, -150)
-mesh = SubResource("CapsuleMesh_hiy0m")
+[node name="terrain_mid" parent="." unique_id=361642397 instance=ExtResource("7_hiy0m")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.55, 0, -0.5, 0, -2.1855694e-08, -875.78046, 2.6434326, 3.8281578e-05)
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1136301044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -44.766144, 150)
-mesh = SubResource("CapsuleMesh_hiy0m")
+[node name="terrain_right" parent="." unique_id=20833660 instance=ExtResource("7_hiy0m")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.55, 0, -0.5, 0, -2.1855694e-08, -875.78, 2.643, -1000)
+
+[node name="terrain_left" parent="." unique_id=612455839 instance=ExtResource("7_hiy0m")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.55, 0, -0.5, 0, -2.1855694e-08, -875.78, 2.643, 1000)

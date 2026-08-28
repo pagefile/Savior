@@ -9,15 +9,15 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_56cvu"]
 size = Vector3(6.01875, 4.94652, 1)
 
-[sub_resource type="SphereMesh" id="SphereMesh_mvni4"]
-radius = 5.0
-height = 10.0
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3iuq"]
 size = Vector3(6.01147, 6.62277, 5.95703)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gvjd2"]
 size = Vector3(5.98127, 4.89817, 5.95703)
+
+[sub_resource type="SphereMesh" id="SphereMesh_mvni4"]
+radius = 5.0
+height = 10.0
 
 [node name="Abductor" type="CharacterBody3D" unique_id=1583973680]
 collision_layer = 2
@@ -25,13 +25,6 @@ collision_layer = 2
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=777268685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0091359, -0.600792, 0)
 shape = SubResource("BoxShape3D_56cvu")
-
-[node name="MiniMapBlip" type="MeshInstance3D" parent="." unique_id=585893826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
-layers = 8
-material_override = ExtResource("1_gvjd2")
-mesh = SubResource("SphereMesh_mvni4")
-skeleton = NodePath("../HurtBox/CollisionShape3D")
 
 [node name="HurtBox" type="Area3D" parent="." unique_id=1349516024]
 collision_layer = 32
@@ -55,6 +48,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0211682, -0.605776, 0.0009
 shape = SubResource("BoxShape3D_gvjd2")
 
 [node name="Visuals" type="Node3D" parent="." unique_id=1554691612]
+
+[node name="MiniMapBlip" type="MeshInstance3D" parent="Visuals" unique_id=585893826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
+layers = 8
+material_override = ExtResource("1_gvjd2")
+mesh = SubResource("SphereMesh_mvni4")
+skeleton = NodePath("../../HurtBox/CollisionShape3D")
 
 [node name="Abductor2" parent="Visuals" unique_id=1632007791 instance=ExtResource("1_56cvu")]
 
