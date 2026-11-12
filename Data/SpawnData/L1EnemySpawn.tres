@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" format=3 uid="uid://b0wcudq26lo0j"]
+
+[ext_resource type="Script" uid="uid://dkoyjx0kbtcxs" path="res://Scripts/Resources/random_weight.gd" id="1_cjjks"]
+[ext_resource type="PackedScene" uid="uid://dr2sousat7n5c" path="res://Prefabs/abductor.tscn" id="2_dhpvl"]
+[ext_resource type="Script" uid="uid://b7hqq4ou0lgy5" path="res://Scripts/Resources/enemy_spawn_data.gd" id="3_dhpvl"]
+
+[sub_resource type="Resource" id="Resource_dhpvl"]
+script = ExtResource("1_cjjks")
+object = ExtResource("2_dhpvl")
+weight = 100.0
+metadata/_custom_type_script = "uid://dkoyjx0kbtcxs"
+
+[resource]
+script = ExtResource("3_dhpvl")
+beginning_enemy_count = 3
+beginning_enemies = Array[ExtResource("1_cjjks")]([SubResource("Resource_dhpvl")])
+max_spawns = 5
+spawn_time = 10.0
+spawn_variance = 3.0
+metadata/_custom_type_script = "uid://b7hqq4ou0lgy5"

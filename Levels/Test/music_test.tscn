@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b6rnxcnyv7pdq"]
+
+[ext_resource type="Script" uid="uid://csiiyxosjowvm" path="res://OvaniPlugin/OvaniPlayer.gd" id="1_8q2bj"]
+[ext_resource type="Script" uid="uid://c6f6mtmkmdbfh" path="res://OvaniPlugin/OvaniSong.gd" id="2_lk245"]
+[ext_resource type="Resource" uid="uid://cayh20evrfee8" path="res://Audio/Music/Resource/Bulletin_music.tres" id="3_tuft8"]
+
+[node name="MusicTest" type="Node3D" unique_id=1358285423]
+
+[node name="OvaniPlayer" type="Node" parent="." unique_id=284318872]
+script = ExtResource("1_8q2bj")
+QueuedSongs = Array[ExtResource("2_lk245")]([ExtResource("3_tuft8")])
+Volume = -15.272000000000006
+Intensity = 1.0
+Bus = &"Music"
+LoopQueue = true
+metadata/_custom_type_script = "uid://csiiyxosjowvm"

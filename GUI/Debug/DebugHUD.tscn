@@ -1,12 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://wwgvli3a15db"]
+[gd_scene format=3 uid="uid://wwgvli3a15db"]
 
 [ext_resource type="Script" uid="uid://bla7d5kvxhroe" path="res://Scripts/Debug/DebugHud.cs" id="1_e261u"]
 
-[node name="CanvasGroup" type="CanvasLayer" node_paths=PackedStringArray("_fpsCounter")]
+[node name="CanvasGroup" type="CanvasLayer" unique_id=1456957650 node_paths=PackedStringArray("_fpsCounter")]
 script = ExtResource("1_e261u")
 _fpsCounter = NodePath("FPS Counter")
 
-[node name="FPS Counter" type="Label" parent="."]
+[node name="FPS Counter" type="Label" parent="." unique_id=1861926058]
 offset_right = 124.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 24

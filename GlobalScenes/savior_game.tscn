@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dp53y1ipcfbts"]
+
+[ext_resource type="Script" uid="uid://c8wiqaliexxwo" path="res://Scripts/System/SaviorGame.cs" id="1_c0f0e"]
+
+[node name="SaviorGame" type="Node" unique_id=571147399]
+script = ExtResource("1_c0f0e")
+WorldSize = 1000.0

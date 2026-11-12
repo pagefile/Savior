@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="OvaniSong" format=3 uid="uid://c7p2l27yvkar5"]
+
+[ext_resource type="Script" uid="uid://c6f6mtmkmdbfh" path="res://OvaniPlugin/OvaniSong.gd" id="1_am74s"]
+[ext_resource type="AudioStream" uid="uid://cr01xetdvrnoi" path="res://Ovani/Outta Time (RT 2.824)/Electronic Vol6 Outta Time Intensity 1.wav" id="1_gonju"]
+[ext_resource type="AudioStream" uid="uid://dtbde4q6ugcv6" path="res://Ovani/Outta Time (RT 2.824)/Electronic Vol6 Outta Time Intensity 2.wav" id="2_ixo6w"]
+[ext_resource type="AudioStream" uid="uid://ceph6hbhtd5j8" path="res://Ovani/Outta Time (RT 2.824)/Electronic Vol6 Outta Time Main.wav" id="3_jovm3"]
+[ext_resource type="AudioStream" uid="uid://uijmruu28qxo" path="res://Ovani/Outta Time (RT 2.824)/Electronic Vol6 Outta Time Cut 30.wav" id="4_5urxh"]
+[ext_resource type="AudioStream" uid="uid://skn33wxqsvx5" path="res://Ovani/Outta Time (RT 2.824)/Electronic Vol6 Outta Time Cut 60.wav" id="5_xrmfe"]
+
+[resource]
+script = ExtResource("1_am74s")
+Intensity1 = ExtResource("1_gonju")
+Intensity2 = ExtResource("2_ixo6w")
+Intensity3 = ExtResource("3_jovm3")
+Loop30 = ExtResource("4_5urxh")
+Loop60 = ExtResource("5_xrmfe")
+ReverbTail = 2.824
+metadata/_custom_type_script = "uid://c6f6mtmkmdbfh"

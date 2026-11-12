@@ -3,13 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://b1vhdy7kcp6vo" path="res://Meshes/Abductor.fbx" id="1_56cvu"]
 [ext_resource type="Material" uid="uid://yfxpaov422cr" path="res://Materials/RadarBlips/AbductorBlip_mat.tres" id="1_gvjd2"]
 [ext_resource type="Script" uid="uid://4nyulvei35mi" path="res://addons/health_node/HealthBar.cs" id="2_u3iuq"]
+[ext_resource type="Script" uid="uid://bqvdhnpb8y6uq" path="res://Scripts/System/visual_wrapper.gd" id="4_4x6hb"]
+[ext_resource type="Script" uid="uid://cga8pkgh25cwo" path="res://Scripts/System/World_Wrapper.gd" id="4_mvni4"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_56cvu"]
 size = Vector3(6.01875, 4.94652, 1)
-
-[sub_resource type="SphereMesh" id="SphereMesh_mvni4"]
-radius = 5.0
-height = 10.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_u3iuq"]
 size = Vector3(6.01147, 6.62277, 5.95703)
@@ -17,19 +15,17 @@ size = Vector3(6.01147, 6.62277, 5.95703)
 [sub_resource type="BoxShape3D" id="BoxShape3D_gvjd2"]
 size = Vector3(5.98127, 4.89817, 5.95703)
 
+[sub_resource type="SphereMesh" id="SphereMesh_mvni4"]
+radius = 5.0
+height = 10.0
+
 [node name="Abductor" type="CharacterBody3D" unique_id=1583973680]
 collision_layer = 2
+motion_mode = 1
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=777268685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0091359, -0.600792, 0)
 shape = SubResource("BoxShape3D_56cvu")
-
-[node name="MiniMapBlip" type="MeshInstance3D" parent="." unique_id=585893826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
-layers = 8
-material_override = ExtResource("1_gvjd2")
-mesh = SubResource("SphereMesh_mvni4")
-skeleton = NodePath("../HurtBox/CollisionShape3D")
 
 [node name="HurtBox" type="Area3D" parent="." unique_id=1349516024]
 collision_layer = 32
@@ -52,11 +48,29 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0211682, -0.605776, 0.000976563)
 shape = SubResource("BoxShape3D_gvjd2")
 
-[node name="Abductor2" parent="." unique_id=1829122280 instance=ExtResource("1_56cvu")]
+[node name="Visuals" type="Node3D" parent="." unique_id=1554691612]
 
-[node name="Abductor" parent="Abductor2" index="0"]
+[node name="MiniMapBlip" type="MeshInstance3D" parent="Visuals" unique_id=585893826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00842285, -1.09612, 0.000976563)
+layers = 8
+material_override = ExtResource("1_gvjd2")
+mesh = SubResource("SphereMesh_mvni4")
+skeleton = NodePath("../../HurtBox/CollisionShape3D")
+
+[node name="Abductor2" parent="Visuals" unique_id=1632007791 instance=ExtResource("1_56cvu")]
+
+[node name="Abductor" parent="Visuals/Abductor2" index="0" unique_id=1395623092]
 layers = 2
 
-[connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
+[node name="VisualWrapper" type="Node3D" parent="Visuals" unique_id=1991333906]
+script = ExtResource("4_4x6hb")
+metadata/_custom_type_script = "uid://bqvdhnpb8y6uq"
 
-[editable path="Abductor2"]
+[node name="WorldWrapper" type="Node3D" parent="." unique_id=912276292]
+script = ExtResource("4_mvni4")
+metadata/_custom_type_script = "uid://cga8pkgh25cwo"
+
+[connection signal="HealthDepleted" from="HurtBox/HealthBar" to="." method="queue_free"]
+[connection signal="on_wrap" from="WorldWrapper" to="Visuals/VisualWrapper" method="on_world_wrap"]
+
+[editable path="Visuals/Abductor2"]

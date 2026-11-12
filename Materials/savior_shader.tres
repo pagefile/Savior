@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dyrrqbccdduvu"]
+
+[ext_resource type="Shader" uid="uid://cjohwk6h7jxhj" path="res://Shaders/the_shader.gdshader" id="1_82wod"]
+[ext_resource type="Texture2D" uid="uid://c78hml4g8ipgy" path="res://Imphenzia/PixPal/Textures/ImphenziaPixPal_BaseColor.png" id="2_oq3wi"]
+[ext_resource type="Texture2D" uid="uid://dhp5rmw7s2vcm" path="res://Imphenzia/PixPal/Textures/ImphenziaPixPal_Attributes.png" id="3_sraf8"]
+[ext_resource type="Texture2D" uid="uid://bln4kaydk2cal" path="res://Imphenzia/PixPal/Textures/ImphenziaPixPal_Emission.png" id="4_rg0kh"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_82wod")
+shader_parameter/albedo_tex = ExtResource("2_oq3wi")
+shader_parameter/attributes_tex = ExtResource("3_sraf8")
+shader_parameter/emission_tex = ExtResource("4_rg0kh")
+shader_parameter/animate_speed = 0.21

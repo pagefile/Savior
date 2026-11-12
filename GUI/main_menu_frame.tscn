@@ -3,7 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="1_ngvh4"]
 [ext_resource type="Script" uid="uid://c51ijrtd2b4n5" path="res://Scripts/GUI/MainMenuFrame.cs" id="1_syaep"]
 [ext_resource type="PackedScene" uid="uid://c8spfefe46y5m" path="res://GUI/main_menu.tscn" id="2_mbr4g"]
-[ext_resource type="AudioStream" uid="uid://cb65kn7baic3i" path="res://Audio/Music/main.wav" id="2_syaep"]
+[ext_resource type="Script" uid="uid://csiiyxosjowvm" path="res://OvaniPlugin/OvaniPlayer.gd" id="4_7yd6l"]
+[ext_resource type="Script" uid="uid://c6f6mtmkmdbfh" path="res://OvaniPlugin/OvaniSong.gd" id="5_i816s"]
+[ext_resource type="Resource" uid="uid://cayh20evrfee8" path="res://Audio/Music/Resource/Bulletin_music.tres" id="6_nxirg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hv7xi"]
 size = Vector3(5.37459, 120.769, 20.7921)
@@ -61,6 +63,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.76261, 2.5514)
 [node name="Savior Fighter" parent="." unique_id=952000695 instance=ExtResource("1_ngvh4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -50.9976, -9.9591, -5.5693893)
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=742032232]
-stream = ExtResource("2_syaep")
-autoplay = true
+[node name="OvaniPlayer" type="Node" parent="." unique_id=1062341027]
+script = ExtResource("4_7yd6l")
+QueuedSongs = Array[ExtResource("5_i816s")]([ExtResource("6_nxirg")])
+Bus = &"Music"
+LoopQueue = true
+metadata/_custom_type_script = "uid://csiiyxosjowvm"

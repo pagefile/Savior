@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://c7m044vqx88yh"]
+
+[ext_resource type="Script" uid="uid://uj52xlvken5l" path="res://Scripts/System/game_level.gd" id="1_iotrf"]
+[ext_resource type="Script" uid="uid://bfo7qyraw828v" path="res://Scripts/Gameplay/GameCamera.cs" id="2_24db1"]
+[ext_resource type="Script" uid="uid://quej7wthxp1v" path="res://Scripts/System/enemy_spawn_manager.gd" id="2_dt2xj"]
+[ext_resource type="Script" uid="uid://cga8pkgh25cwo" path="res://Scripts/System/World_Wrapper.gd" id="3_dt2xj"]
+[ext_resource type="PackedScene" uid="uid://bqm0n34vtujbj" path="res://Prefabs/savior_fighter.tscn" id="4_mcp4b"]
+[ext_resource type="PackedScene" uid="uid://cmm374s7qkyyp" path="res://Prefabs/human.tscn" id="5_bxnho"]
+[ext_resource type="PackedScene" uid="uid://dr2sousat7n5c" path="res://Prefabs/abductor.tscn" id="6_ioiaq"]
+[ext_resource type="PackedScene" uid="uid://dw8fbdbnfbmuj" path="res://Prefabs/terrain.tscn" id="7_6pxf8"]
+
+[sub_resource type="Environment" id="Environment_t28n7"]
+background_mode = 1
+tonemap_mode = 4
+glow_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_t28n7"]
+viewport_path = NodePath("Savior Fighter/Minimap Viewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t28n7"]
+size = Vector3(100, 1, 1100)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_24db1"]
+radius = 2.0
+height = 75.0
+
+[node name="ArcadeLevel" type="Node3D" unique_id=847513650 node_paths=PackedStringArray("spawn_ceiling", "spawn_floor", "player_spawn_point")]
+script = ExtResource("1_iotrf")
+spawn_ceiling = NodePath("EnemySpawnCeiling")
+spawn_floor = NodePath("EnemySpawnFloor")
+player_spawn_point = NodePath("PlayerSpawnPoint")
+
+[node name="EnemySpawnManager" type="Node" parent="." unique_id=1743468694]
+script = ExtResource("2_dt2xj")
+metadata/_custom_type_script = "uid://quej7wthxp1v"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=846967660]
+environment = SubResource("Environment_t28n7")
+
+[node name="SpringCamera" type="Camera3D" parent="." unique_id=1677432959 node_paths=PackedStringArray("_followObject")]
+physics_interpolation_mode = 1
+transform = Transform3D(-4.41977e-08, 0, 1.01112, 0, 1.01112, 0, -1.01112, 0, -4.41977e-08, 215.746, 23.3657, -8.91935e-06)
+cull_mask = 1048567
+projection = 1
+current = true
+size = 150.0
+script = ExtResource("2_24db1")
+_followObject = NodePath("../Savior Fighter")
+_targetOffset = 60.0
+_cameraStiffness = 3.0
+
+[node name="WorldWrapper" type="Node3D" parent="SpringCamera" unique_id=1358593405]
+script = ExtResource("3_dt2xj")
+metadata/_custom_type_script = "uid://cga8pkgh25cwo"
+
+[node name="Savior Fighter" parent="." unique_id=680925551 instance=ExtResource("4_mcp4b")]
+physics_interpolation_mode = 1
+
+[node name="Minimap Viewport" type="SubViewport" parent="Savior Fighter" unique_id=1277277608]
+size = Vector2i(2048, 512)
+
+[node name="MiniMapCamera" type="Camera3D" parent="Savior Fighter/Minimap Viewport" unique_id=1645063510 node_paths=PackedStringArray("_followObject")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 266.19775, 0, -3.221306e-06)
+cull_mask = 1047561
+projection = 1
+size = 150.0
+script = ExtResource("2_24db1")
+_followObject = NodePath("../..")
+_targetOffset = 60.0
+_cameraStiffness = 30.0
+
+[node name="WorldWrapper" type="Node3D" parent="Savior Fighter/Minimap Viewport/MiniMapCamera" unique_id=1417435655]
+script = ExtResource("3_dt2xj")
+metadata/_custom_type_script = "uid://cga8pkgh25cwo"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1990494507]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12.6165, 0, 0)
+sky_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1205498208]
+visible = false
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1296884184]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1964662952]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.345
+anchor_right = 0.631
+anchor_bottom = 0.167
+offset_left = -0.400024
+offset_right = 0.47998
+offset_bottom = -0.360016
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(265, 90)
+size_flags_vertical = 3
+texture = SubResource("ViewportTexture_t28n7")
+expand_mode = 1
+
+[node name="GroundCollision" type="StaticBody3D" parent="." unique_id=1727737379]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.2699, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GroundCollision" unique_id=927255173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52.8268, 0)
+shape = SubResource("BoxShape3D_t28n7")
+
+[node name="SkyCollision" type="StaticBody3D" parent="." unique_id=1950046225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 124.696, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SkyCollision" unique_id=1560592277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -52.8268, 0)
+shape = SubResource("BoxShape3D_t28n7")
+
+[node name="Human" parent="." unique_id=63084338 instance=ExtResource("5_bxnho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057, -15.557)
+
+[node name="Human2" parent="." unique_id=846168977 instance=ExtResource("5_bxnho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.119987, 41.347622)
+
+[node name="Human3" parent="." unique_id=755494048 instance=ExtResource("5_bxnho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -40.057003, -178.92828)
+
+[node name="Human4" parent="." unique_id=1661015272 instance=ExtResource("5_bxnho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.060173, -327.27136)
+
+[node name="Human6" parent="." unique_id=1269157641 instance=ExtResource("5_bxnho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32.4664, -471.64713)
+
+[node name="Human5" parent="." unique_id=1826918481 instance=ExtResource("5_bxnho")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -37.060173, 274.7884)
+
+[node name="Abductor" parent="." unique_id=604798297 instance=ExtResource("6_ioiaq")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, -14.022022, 68.21791)
+
+[node name="Abductor3" parent="." unique_id=1583973680 instance=ExtResource("6_ioiaq")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, 47.009537, 239.50005)
+
+[node name="Abductor4" parent="." unique_id=2025555421 instance=ExtResource("6_ioiaq")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, 14.853119, 400.2821)
+
+[node name="Abductor5" parent="." unique_id=1403631758 instance=ExtResource("6_ioiaq")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4.0242294e-06, -7.4594955, -425.94104)
+
+[node name="Abductor2" parent="." unique_id=1605008619 instance=ExtResource("6_ioiaq")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2.9255666e-06, 52.236916, -109.14993)
+
+[node name="terrain_mid" parent="." unique_id=361642397 instance=ExtResource("7_6pxf8")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.55, 0, -0.5, 0, -2.1855694e-08, -875.78046, 2.6434326, 3.8281578e-05)
+
+[node name="terrain_right" parent="." unique_id=20833660 instance=ExtResource("7_6pxf8")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.55, 0, -0.5, 0, -2.1855694e-08, -875.78, 2.643, -1000)
+
+[node name="terrain_left" parent="." unique_id=612455839 instance=ExtResource("7_6pxf8")]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.55, 0, -0.5, 0, -2.1855694e-08, -875.78, 2.643, 1000)
+
+[node name="EnemySpawnCeiling" type="Marker3D" parent="." unique_id=1649399825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 67.891525, 0)
+
+[node name="EnemySpawnFloor" type="Marker3D" parent="." unique_id=2122191873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -38.10239, 0)
+
+[node name="PlayerSpawnPoint" type="Marker3D" parent="." unique_id=1569116311]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1576373538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -500)
+mesh = SubResource("CapsuleMesh_24db1")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2078342116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 500)
+mesh = SubResource("CapsuleMesh_24db1")

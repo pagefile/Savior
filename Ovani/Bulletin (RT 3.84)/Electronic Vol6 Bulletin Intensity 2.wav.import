@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cl4pw5dsoiyhl"
+path="res://.godot/imported/Electronic Vol6 Bulletin Intensity 2.wav-b8d6b859cba8c2651166fee0cc898abe.sample"
+
+[deps]
+
+source_file="res://Ovani/Bulletin (RT 3.84)/Electronic Vol6 Bulletin Intensity 2.wav"
+dest_files=["res://.godot/imported/Electronic Vol6 Bulletin Intensity 2.wav-b8d6b859cba8c2651166fee0cc898abe.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
