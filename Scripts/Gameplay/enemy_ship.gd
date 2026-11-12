@@ -4,5 +4,5 @@ extends CharacterBody3D
 
 signal ship_killed
 
-func on_health_depleated():
+func on_health_depleted():
 	ship_killed.emit()
