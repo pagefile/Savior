@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Campaign" format=3 uid="uid://5ip36oq4omwc"]
+
+[ext_resource type="Script" uid="uid://cs7qrqhykexek" path="res://Scripts/Resources/campaign.gd" id="1_66iio"]
+[ext_resource type="Script" uid="uid://8x2xoaqhusml" path="res://Scripts/Resources/level_data.gd" id="1_yw328"]
+[ext_resource type="Resource" uid="uid://cnq1l85gcqwcg" path="res://Data/Level Data/Level1Data.tres" id="2_kyiqe"]
+
+[resource]
+script = ExtResource("1_66iio")
+levels = Array[ExtResource("1_yw328")]([ExtResource("2_kyiqe")])
+metadata/_custom_type_script = "uid://cs7qrqhykexek"

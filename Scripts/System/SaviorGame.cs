@@ -18,6 +18,7 @@ public partial class SaviorGame : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+        // Initialize instance and internal variables
         if(_instance == null)
         {
             _instance = this;
@@ -39,10 +40,6 @@ public partial class SaviorGame : Node
         return transPos;
     }
 
-    // TODO: Rename this function or refactor it. Either this needs to be
-    // a camera specific function, or change this to get the position
-    // ralative to another (as that's what's needed for AI to function
-    // properly)
     // Returns the wrapped position of the given postion according to the
     // main camera postion
     public Vector3 GetWrappedPosition(Vector3 position)
@@ -51,5 +48,14 @@ public partial class SaviorGame : Node
         Vector3 cameraFieldPosition = new Vector3(0f, camera.GlobalPosition.Y, camera.GlobalPosition.Z);
         Vector3 vectorTo = WrappedVectorTo(cameraFieldPosition, position);
         return cameraFieldPosition + vectorTo;
+    }
+
+    // Returns the wrapped position of a given postion relative to a given
+    // object
+    public Vector3 GetWrappedPosition(Vector3 position, Node3D relativeTo)
+    {
+        Vector3 fieldPosition = new Vector3(0f, relativeTo.GlobalPosition.Y, relativeTo.GlobalPosition.Z);
+        Vector3 vectorTo = WrappedVectorTo(fieldPosition, position);
+        return fieldPosition + vectorTo;
     }
 }

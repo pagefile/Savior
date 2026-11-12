@@ -9,6 +9,9 @@
 [ext_resource type="Material" uid="uid://8xu4po5hbcwm" path="res://Materials/playerBlip_mat.tres" id="6_1cijj"]
 [ext_resource type="Script" uid="uid://cga8pkgh25cwo" path="res://Scripts/System/World_Wrapper.gd" id="7_0nn06"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_eeq0v"]
+size = Vector3(9.792297, 2.687439, 11.421448)
+
 [sub_resource type="SphereMesh" id="SphereMesh_bm230"]
 radius = 5.0
 height = 10.0
@@ -18,7 +21,6 @@ size = Vector3(9.79519, 2.65179, 11.5925)
 
 [node name="Savior Fighter" type="CharacterBody3D" unique_id=189185683 node_paths=PackedStringArray("_laserPoint", "_shipMesh")]
 collision_layer = 2
-collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_r4cj2")
 _maxSpeed = 120.0
@@ -30,6 +32,14 @@ _laserPoint = NodePath("LaserPoint")
 _laserProjectile = ExtResource("4_8atf5")
 _shipMesh = NodePath("Visuals/Mesh/Fighter")
 
+[node name="HurtBox" type="Area3D" parent="." unique_id=1737578675]
+collision_layer = 32
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=1883321374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.054656982, 0.37789917, -0.6871643)
+shape = SubResource("BoxShape3D_eeq0v")
+
 [node name="Visuals" type="Node3D" parent="." unique_id=1243013381]
 
 [node name="VisualWrapper" type="Node3D" parent="Visuals" unique_id=1831133074]
@@ -37,6 +47,7 @@ script = ExtResource("5_eeq0v")
 metadata/_custom_type_script = "uid://bqvdhnpb8y6uq"
 
 [node name="MiniMapBlip" type="MeshInstance3D" parent="Visuals" unique_id=221027928]
+visible = false
 layers = 8
 material_override = ExtResource("6_1cijj")
 mesh = SubResource("SphereMesh_bm230")

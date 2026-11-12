@@ -27,6 +27,7 @@ buses/default_bus_layout="uid://bsu3c5f0ycfeo"
 
 DebugHud="*res://GUI/Debug/DebugHUD.tscn"
 SaviorGame="*uid://dp53y1ipcfbts"
+CampaignManager="*uid://c2edq4oaswvav"
 
 [debug_draw_3d]
 

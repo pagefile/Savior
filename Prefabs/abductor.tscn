@@ -21,6 +21,7 @@ height = 10.0
 
 [node name="Abductor" type="CharacterBody3D" unique_id=1583973680]
 collision_layer = 2
+motion_mode = 1
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=777268685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0091359, -0.600792, 0)

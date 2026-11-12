@@ -30,13 +30,14 @@ func _ready():
 	remote_transform.update_rotation = true
 	remote_transform.update_scale = true
 	(func():
-		# Deffered operations are done here because we need get_path() to return
+		# Deferred operations are done here because we need get_path() to return
 		# the reparented path rather than the path before the reparent()
 		# calling remote_transform.set_deferred("remote_path", visual.get_path())
 		# sets remote_path at the end of the frame, but get_path() is called in
 		# ready and has the wrong value
 		game_object_parent.add_child(remote_transform)
 		remote_transform.remote_path = visual.get_path()
+		visual.global_position = SaviorGame.GetWrappedPosition(game_object_parent.get_global_transform_interpolated().origin)
 	).call_deferred()
 	# Make sure this goes last in processing
 	process_priority = 2147483648
@@ -59,7 +60,7 @@ func on_physics_frame():
 
 func on_world_wrap():
 	# When a game object is world wrapped, physics interpolation is reset.
-	# This is a problem for seamless world wrapping because it8 means there's
+	# This is a problem for seamless world wrapping because it means there's
 	# no interpolation data until the next physics tick. This means the game
 	# object's interpolated position remains stationary until the next tick when
 	# it's position changes. So on world wrap, until the next physics tick, we
