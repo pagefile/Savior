@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dc83crk16a6la"]
 
 [ext_resource type="Script" uid="uid://b2c06s04jre5m" path="res://Scripts/Gameplay/Projectile.cs" id="1_x8yec"]
+[ext_resource type="Script" uid="uid://cga8pkgh25cwo" path="res://Scripts/System/World_Wrapper.gd" id="2_38780"]
+[ext_resource type="Script" uid="uid://bqvdhnpb8y6uq" path="res://Scripts/System/visual_wrapper.gd" id="2_yf1eb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4w0ng"]
 
@@ -20,12 +22,21 @@ _collisionShape = NodePath("CollisionShape3D")
 shape = SubResource("SphereShape3D_4w0ng")
 
 [node name="Timer" type="Timer" parent="." unique_id=120314940]
-wait_time = 5.0
 autostart = true
 
 [node name="Trail3D" type="Trail3D" parent="." unique_id=538234051]
 custom_aabb = AABB(-1, -1, -1, 2, 2, 2)
+limit_mode = 1
+max_length = 50.0
 width = 1.0
 color_gradient = SubResource("Gradient_l88fh")
+
+[node name="VisualWrapper" type="Node3D" parent="Trail3D" unique_id=1026257413]
+script = ExtResource("2_yf1eb")
+metadata/_custom_type_script = "uid://bqvdhnpb8y6uq"
+
+[node name="WorldWrapper" type="Node3D" parent="." unique_id=724587374]
+script = ExtResource("2_38780")
+metadata/_custom_type_script = "uid://cga8pkgh25cwo"
 
 [connection signal="timeout" from="Timer" to="." method="queue_free"]
