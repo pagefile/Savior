@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://c2edq4oaswvav"]
 
-[ext_resource type="Script" uid="uid://c5b7lumohj2s1" path="res://Scripts/System/campaign_manager.gd" id="1_tunin"]
-[ext_resource type="Resource" uid="uid://5ip36oq4omwc" path="res://Data/CampaignData/NormalCampaign.tres" id="2_7685y"]
+[ext_resource type="Script" uid="uid://cewbdxt0hbdkr" path="res://Scripts/System/CampaignManager.cs" id="1_tunin"]
 
 [node name="CampaignManager" type="Node" unique_id=376028866]
 script = ExtResource("1_tunin")
-current_campaign = ExtResource("2_7685y")

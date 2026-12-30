@@ -6,3 +6,12 @@ extends Node
 
 @export var current_campaign : Campaign
 var current_level : int = 0
+
+## Sets the current campaign and loads the first level
+func begin_campaign(new_campaign : Campaign):
+	# Set the new campaign and load the first level
+	current_campaign = new_campaign
+	if(new_campaign.levels.size() == 0):
+		# Empty campaign for some reason. Log an error and abort
+		push_error("Campaign with no levels passed to campaign_manager.begin_campaign(). Aborting campgain start.")
+		return

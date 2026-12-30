@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LevelData" format=3 uid="uid://c4m4b003anxhd"]
+
+[ext_resource type="Script" uid="uid://c8868wen3p83w" path="res://Scripts/Resources/LevelData.cs" id="1_cwury"]
+[ext_resource type="Resource" uid="uid://b4d5gwinj7jll" path="res://Data/Level Data/Normal Campaign/Level1Spawn.tres" id="1_lvvjm"]
+
+[resource]
+script = ExtResource("1_cwury")
+_enemySpawnData = ExtResource("1_lvvjm")
+_levelUID = "uid://c7m044vqx88yh"
+metadata/_custom_type_script = "uid://c8868wen3p83w"

@@ -24,7 +24,7 @@ func _ready():
 	visual.call_deferred("reparent", get_tree().current_scene)
 	visual.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	get_tree().physics_frame.connect(on_physics_frame)
-	game_object_parent.tree_exiting.connect(game_object_exitting_tree)
+	game_object_parent.tree_exiting.connect(game_object_exiting_tree)
 	var remote_transform = RemoteTransform3D.new()
 	remote_transform.update_position = false
 	remote_transform.update_rotation = true
@@ -65,11 +65,11 @@ func on_world_wrap():
 	# object's interpolated position remains stationary until the next tick when
 	# it's position changes. So on world wrap, until the next physics tick, we
 	# manually update the visual's position.
-	# set_deffered() is used here to ensure that manual_interpolation doesn't get
+	# set_deferred() is used here to ensure that manual_interpolation doesn't get
 	# reset the same frame it is set
 	set_deferred("manual_interpolation", true)
 
-func game_object_exitting_tree():
+func game_object_exiting_tree():
 	visual.queue_free()
 	visual = null
 	queue_free()
@@ -77,4 +77,4 @@ func game_object_exitting_tree():
 	# Check if the tree is there because this will also trigger on scene changes
 	if tree != null:
 		tree.physics_frame.disconnect(on_physics_frame)
-	game_object_parent.tree_exiting.disconnect(game_object_exitting_tree)
+	game_object_parent.tree_exiting.disconnect(game_object_exiting_tree)
