@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EnemySpawnData" format=3 uid="uid://b4d5gwinj7jll"]
+
+[ext_resource type="Script" uid="uid://dx760ymva5q4p" path="res://Scripts/Resources/EnemySpawnData.cs" id="1_cicgb"]
+
+[resource]
+script = ExtResource("1_cicgb")
+_beginningEnemies = Array[Resource]([null])
+_spawnEnemies = null
+metadata/_custom_type_script = "uid://dx760ymva5q4p"

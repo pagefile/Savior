@@ -10,7 +10,7 @@ public partial class MainMenu : MenuScreen
     [Export]
     private PackedScene _extraScreen;
     [Export]
-    private Resource _normalCampaign;
+    private Campaign _normalCampaign;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -24,8 +24,8 @@ public partial class MainMenu : MenuScreen
 
     public void OnStartGame()
     {
-        // TODO: Pass the campaign info to
-        GetTree().ChangeSceneToPacked(_startingLevel);
+        // TODO: Pass the campaign info to campaign manager
+        CampaignManager.Instance.BeginCampaign(_normalCampaign);
     }
 
     public void OnOptions()
